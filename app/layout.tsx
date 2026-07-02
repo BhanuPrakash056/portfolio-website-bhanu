@@ -18,9 +18,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Bhanu Prakash R | Full Stack Software Engineer & React Developer",
+  title:
+    "Bhanu Prakash R | Full Stack Software Engineer, React Developer, Next.js Developer",
   description:
-    "Bhanu Prakash R is a Full Stack Software Engineer at Elanco specializing in React, Next.js, TypeScript, Node.js, AWS, and DevOps. Explore projects, experience, and skills.",
+    "Bhanu Prakash R is a Full Stack Software Engineer, React Developer, and Next.js Developer at Elanco specializing in TypeScript, Node.js, AWS, and DevOps. Explore projects, experience, and skills.",
   applicationName: "Bhanu Prakash R Portfolio",
   category: "technology",
   referrer: "origin-when-cross-origin",
@@ -53,9 +54,10 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Bhanu Prakash R | Full Stack Software Engineer",
+    title:
+      "Bhanu Prakash R | Full Stack Software Engineer, React Developer, Next.js Developer",
     description:
-      "Professional portfolio showcasing expertise in React, Next.js, DevOps, and cloud technologies.",
+      "Professional portfolio of a Full Stack Software Engineer, React Developer, and Next.js Developer focused on DevOps and cloud technologies.",
     url: "https://bhanuprakash-r.dev",
     siteName: "Bhanu Prakash R Portfolio",
     images: [
@@ -71,9 +73,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bhanu Prakash R | Full Stack Software Engineer",
+    title:
+      "Bhanu Prakash R | Full Stack Software Engineer, React Developer, Next.js Developer",
     description:
-      "Professional portfolio showcasing expertise in React, Next.js, DevOps, and cloud technologies.",
+      "Professional portfolio of a Full Stack Software Engineer, React Developer, and Next.js Developer focused on DevOps and cloud technologies.",
     images: ["/og-image.png"],
     creator: "@bhanuprakash_r",
   },
@@ -119,8 +122,6 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="BP Portfolio" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/svg+xml" href="/icon.svg" />
         {/* JSON-LD: Person schema */}

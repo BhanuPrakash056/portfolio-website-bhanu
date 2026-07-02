@@ -335,7 +335,7 @@ const ModernHero = () => {
         >
           <span className="h-px w-8 bg-border" />
           <span ref={subtitleSpanRef} className="text-primary tracking-wide">
-            Full Stack Software Engineer
+            Full Stack Software Engineer | React Developer | Next.js Developer
           </span>
           <span className="h-px w-8 bg-border" />
         </h2>
@@ -345,7 +345,7 @@ const ModernHero = () => {
           className="hero-desc text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed mb-10"
           style={{ opacity: 0 }}
         >
-          Building scalable web applications and DevOps solutions at{" "}
+          Building scalable web applications as a React Developer and Next.js Developer with strong DevOps expertise at{" "}
           <span className="text-foreground font-medium">Elanco</span>. Passionate
           about clean architecture, performance, and developer experience.
         </p>

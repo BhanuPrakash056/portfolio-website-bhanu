@@ -118,10 +118,10 @@ const About = () => {
               <p className="text-lg text-foreground/80 leading-relaxed">
                 I'm a passionate{" "}
                 <span className="text-blue-400 font-semibold">full-stack software engineer</span>{" "}
-                with over 2 years of experience building scalable web applications and DevOps
-                solutions. Currently working at{" "}
-                <span className="text-purple-400 font-semibold">Elanco</span> as a Software
-                Engineer, I focus on crafting efficient, maintainable code that makes a real impact.
+                with over 3 years of experience building scalable web applications, cloud platforms
+                and AI developer tooling. Currently a Senior Engineer in Platform Engineering at{" "}
+                <span className="text-purple-400 font-semibold">Elanco</span>, I build agents and
+                tools that help engineering teams ship faster.
               </p>
               <p className="text-lg text-foreground/80 leading-relaxed">
                 My journey has taken me through cutting-edge technologies including{" "}
@@ -131,7 +131,7 @@ const About = () => {
               </p>
               <div className="pt-4 space-y-3">
                 {[
-                  "2+ years of professional development experience",
+                  "3+ years of professional development experience",
                   "Multiple successful enterprise projects delivered",
                   "Strong focus on DevOps and cloud architecture",
                   "Active contributor to open-source community",

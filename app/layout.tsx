@@ -134,7 +134,7 @@ export default function RootLayout({
               name: "Bhanu Prakash R",
               url: "https://bhanuprakash-r.dev",
               image: "https://bhanuprakash-r.dev/og-image.png",
-              jobTitle: "Software Engineer I",
+              jobTitle: "Senior Engineer, Platform Engineering",
               worksFor: {
                 "@type": "Organization",
                 name: "Elanco",

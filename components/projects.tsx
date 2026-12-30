@@ -9,13 +9,40 @@ interface Project {
   title: string;
   description: string;
   tech: string[];
-  github: string;
+  /** Omit for internal work with no public repository. */
+  github?: string;
   demo: string;
   gradient: string;
   featured?: boolean;
 }
 
 const PROJECTS: Project[] = [
+  {
+    title: "Zero-Touch Ticket-to-PR Workflow",
+    description:
+      "Hackathon-winning AI workflow that takes a Linear ticket to a deployable pull request using custom Copilot agent skills. Contributed the central idea, led the architecture and presented it at a company town hall.",
+    tech: ["GitHub Copilot CLI", "Agent Skills", "MCP", "Linear", "GitHub"],
+    demo: "#",
+    gradient: "from-violet-500 to-fuchsia-500",
+    featured: true,
+  },
+  {
+    title: "Security Remediation Agent",
+    description:
+      "Pilot agent that picks up GitHub vulnerability alerts, upgrades the affected package and runs the test suite to move the fix forward.",
+    tech: ["AI Agents", "GitHub", "Dependency Security", "Automated Testing"],
+    demo: "#",
+    gradient: "from-rose-500 to-orange-500",
+    featured: true,
+  },
+  {
+    title: "Multi-Vertical Enrollment Platform",
+    description:
+      "Full-stack enrollment platform that grew from one business vertical to four within a year, with business-led enrollment and a zero-error migration off a legacy system.",
+    tech: ["Next.js", "React", "Cloud Run", "Cloud SQL", "Playwright"],
+    demo: "#",
+    gradient: "from-sky-500 to-indigo-500",
+  },
   {
     title: "Enterprise Monitoring Dashboard",
     description:
@@ -244,16 +271,18 @@ const Projects = () => {
                       <Layers size={20} className="text-white" />
                     </div>
                     <div className="flex gap-2">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="GitHub"
-                        className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-card transition-colors"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <Github size={16} />
-                      </a>
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="GitHub"
+                          className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-card transition-colors"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <Github size={16} />
+                        </a>
+                      )}
                       {project.demo !== "#" && (
                         <a
                           href={project.demo}

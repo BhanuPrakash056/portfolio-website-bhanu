@@ -148,7 +148,7 @@ const PARTICLES = Array.from({ length: 20 }, (_, i) => ({
 const NAME_CHARS = "Bhanu Prakash R".split("");
 
 const STATS = [
-  { value: 2, suffix: "+", label: "Years Experience" },
+  { value: 3, suffix: "+", label: "Years Experience" },
   { value: 15, suffix: "+", label: "Projects Delivered" },
   { value: 20, suffix: "+", label: "Technologies" },
   { value: 5, suffix: "+", label: "Certifications" },

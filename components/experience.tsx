@@ -8,10 +8,37 @@ import { MapPin } from "lucide-react";
 // ── Data ─────────────────────────────────────────────────────────────────────
 const experiences = [
   {
+    title: "Senior Engineer, Platform Engineering",
+    company: "Elanco",
+    period: "Nov 2026 - Present",
+    description: [
+      "Building AI agents and shared developer tooling for engineering teams as part of the enterprise AI platform team",
+      "Co-created the central plugin repository and agent configuration behind an internal AI plugin marketplace, and built the agentic workflow that keeps it updated",
+      "Co-built and piloted a security remediation agent that picks up vulnerability alerts, upgrades the affected package and runs the tests",
+      "Migrated existing agents from a legacy editor format to the Plugins 1.0 standard",
+    ],
+    skills: ["AI Agents", "GitHub Copilot", "MCP", "Platform Engineering", "Developer Experience"],
+  },
+  {
+    title: "Senior Software Engineer - I",
+    company: "Elanco",
+    period: "Apr 2026 - Oct 2026",
+    description: [
+      "Promoted directly from Software Engineer I, skipping the intermediate level",
+      "Delivered the re-enrollment module that replaced a legacy system, running the final production migration with zero errors on a fixed deadline",
+      "Led a configurable enrollment flow that lets sales teams choose the right forms for each account",
+      "Completed the Node.js 20 to 22 migration on Cloud Run five months ahead of the deadline, then prompted other teams to do the same",
+      "Started Playwright test automation for a core user flow and helped set the platform's first test benchmark",
+      "Co-owned the IT Innovation Lab and mentored two interns to independent delivery",
+    ],
+    skills: ["Next.js", "Node.js", "Google Cloud", "Cloud SQL", "Playwright", "Technical Leadership"],
+  },
+  {
     title: "Software Engineer - I",
     company: "Elanco",
-    period: "Oct 2024 - Present",
+    period: "Oct 2024 - Apr 2026",
     description: [
+      "Helped expand an enrollment platform from one business vertical to four within a year, building its business-led enrollment flow from scratch",
       "Leading full-stack development of enterprise applications serving thousands of users globally",
       "Architecting scalable microservices using Node.js and React, achieving 40% improvement in application performance through code optimization and caching strategies",
       "Spearheading DevOps initiatives including CI/CD pipeline automation, infrastructure as code with Terraform, and cloud resource optimization on AWS, resulting in 30% reduction in deployment time",
@@ -31,6 +58,8 @@ const experiences = [
       "Gained hands-on experience with AWS services including EC2, S3, Lambda, and RDS",
       "Containerized applications using Docker and Docker Compose for consistent development and deployment environments",
       "Participated in agile ceremonies and collaborated with senior engineers on critical projects",
+      "Delivered an internal metrics dashboard end to end as sole developer, after a four-person project was reduced to one",
+      "Built a new internal developer portal from scratch, including its UI and UX, in a three-person platform team",
     ],
     skills: ["Next.js", "PostgreSQL", "AWS", "Docker", "TypeScript", "REST APIs"],
   },

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { animate, createScope, stagger, splitText } from "animejs";
 import { useInView } from "react-intersection-observer";
-import { Code2, Database, Cloud, Zap, GitBranch, Shield } from "lucide-react";
+import { Code2, Database, Cloud, Zap, GitBranch, Shield, Bot } from "lucide-react";
 
 const Skills = () => {
   const { ref: inViewRef, inView } = useInView({ threshold: 0.15, triggerOnce: true });
@@ -62,6 +62,18 @@ const Skills = () => {
 
   const skillCategories = [
     {
+      title: "AI & Agents",
+      icon: Bot,
+      skills: [
+        "GitHub Copilot",
+        "MCP",
+        "Agent Skills",
+        "Google ADK",
+        "Agentic Workflows",
+      ],
+      color: "from-violet-500 to-fuchsia-500",
+    },
+    {
       title: "Frontend",
       icon: Code2,
       skills: [
@@ -105,7 +117,18 @@ const Skills = () => {
     {
       title: "Cloud & DevOps",
       icon: Cloud,
-      skills: ["AWS", "S3", "SES", "Docker", "CI/CD", "Linux"],
+      skills: [
+        "AWS",
+        "S3",
+        "SES",
+        "Google Cloud",
+        "Cloud Run",
+        "Cloud SQL",
+        "Terraform",
+        "Docker",
+        "CI/CD",
+        "Linux",
+      ],
       color: "from-orange-500 to-red-500",
       proficiency: 85,
     },

@@ -24,4 +24,4 @@ Disallow: /api/
 Allow: /_next/static/
 
 # Sitemap
-Sitemap: https://bhanuprakash-r.dev/sitemap.xml
+Sitemap: https://bhanuprakash.co.in/sitemap.xml

@@ -1,0 +1,55 @@
+---
+title: Example post
+description: A draft that shows how each element looks. It is only visible in pnpm dev.
+date: 2026-12-31
+draft: true
+---
+
+This paragraph shows body text. It has **bold text**, _italic text_, `inline code` and [a link](https://fumadocs.dev). Copy this file to start a new post, then change the frontmatter above.
+
+## Lists
+
+- A bulleted item
+- Another item, with a nested list
+  - A nested item
+  - A second nested item
+
+1. A numbered item
+2. A second numbered item
+
+## Quote
+
+> This is a block quote. It can run over more than one line, and it can hold `inline code` or a [link](https://fumadocs.dev).
+
+## Table
+
+| Field         | Required | What it does                      |
+| ------------- | -------- | --------------------------------- |
+| `title`       | Yes      | The heading and the browser tab   |
+| `description` | Yes      | The summary in the list and feed  |
+| `date`        | Yes      | The date shown, and the order     |
+| `draft`       | No       | Hides the post from the live site |
+
+## Image
+
+![The site icon: the letters BP on a blue and purple square](/icon.svg)
+
+## Code
+
+### A short block
+
+```ts
+// A comment
+interface Post {
+  title: string;
+  draft?: boolean;
+}
+
+export const isPublished = (post: Post): boolean => post.draft !== true;
+```
+
+### A long line
+
+```bash
+pnpm dlx some-long-command --with-a-long-option=value --and-another-long-option=value --so-that-this-line-scrolls-sideways
+```

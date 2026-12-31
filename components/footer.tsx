@@ -110,12 +110,12 @@ const Footer = () => {
               </h4>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { name: "About", href: "#about" },
-                  { name: "Experience", href: "#experience" },
-                  { name: "Projects", href: "#projects" },
-                  { name: "Skills", href: "#skills" },
-                  { name: "Testimonials", href: "#testimonials" },
-                  { name: "Contact", href: "#contact" },
+                  { name: "About", href: "/#about" },
+                  { name: "Experience", href: "/#experience" },
+                  { name: "Projects", href: "/#projects" },
+                  { name: "Skills", href: "/#skills" },
+                  { name: "Testimonials", href: "/#testimonials" },
+                  { name: "Contact", href: "/#contact" },
                 ].map((link) => (
                   <a
                     key={link.name}
@@ -167,7 +167,7 @@ const Footer = () => {
                   Ready to start a project?
                 </p>
                 <a
-                  href="#contact"
+                  href="/#contact"
                   className="text-sm text-primary hover:text-primary/80 font-medium flex items-center gap-1 transition-colors"
                 >
                   Let's talk <ExternalLink size={14} />

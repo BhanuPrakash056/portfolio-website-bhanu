@@ -91,9 +91,11 @@ The project is configured for automatic deployment to GitHub Pages via GitHub Ac
 ```
 portfolio-website-bhanu/
 ├── app/
+│   ├── blog/                 # Blog list, post page, styles and RSS feed
 │   ├── globals.css          # Global styles and Tailwind imports
 │   ├── layout.tsx            # Root layout with metadata
-│   └── page.tsx              # Main page component
+│   ├── page.tsx              # Main page component
+│   └── sitemap.ts            # SEO sitemap
 ├── components/
 │   ├── about.tsx             # About section
 │   ├── contact.tsx           # Contact form section
@@ -105,12 +107,14 @@ portfolio-website-bhanu/
 │   ├── navigation.tsx        # Fixed navigation bar
 │   ├── skills.tsx            # Skills grid
 │   └── ui/                   # Reusable UI components
+├── content/
+│   └── blog/                 # Blog posts (.mdx)
 ├── lib/
+│   ├── blog.ts               # Loads posts and filters drafts
 │   ├── performance.ts        # Performance utilities
 │   └── utils.ts              # Helper functions
 ├── public/
-│   ├── robots.txt            # SEO robots file
-│   └── sitemap.xml           # SEO sitemap
+│   └── robots.txt            # SEO robots file
 ├── .github/
 │   └── workflows/
 │       └── nextjs.yml        # GitHub Pages deployment workflow
@@ -118,6 +122,32 @@ portfolio-website-bhanu/
 ├── tailwind.config.ts        # Tailwind CSS configuration
 └── tsconfig.json             # TypeScript configuration
 ```
+
+## ✍️ Writing a Blog Post
+
+1. Add a file directly in `content/blog/`. The file name becomes the URL, so `content/blog/my-first-post.mdx` is published at `/blog/my-first-post/`.
+2. Start the file with this frontmatter:
+
+   ```yaml
+   ---
+   title: My first post
+   description: One sentence for the blog list, search results and RSS feed.
+   date: 2027-01-15
+   draft: true
+   ---
+   ```
+
+   | Field | Required | Notes |
+   | --- | --- | --- |
+   | `title` | Yes | Put quotes around it if it contains a colon |
+   | `description` | Yes | Plain text |
+   | `date` | Yes | `YYYY-MM-DD`. Posts are sorted by it. A future date does not delay publishing |
+   | `draft` | No | `true` keeps the post off the live site. Defaults to `false` |
+
+3. Run `pnpm dev` and open [http://localhost:3000/blog](http://localhost:3000/blog). Drafts are marked "Draft" and only show up here.
+4. To publish, remove `draft: true` and push to `main`.
+
+`content/blog/example.mdx` is a draft that shows how each element looks. This repository is public, so anyone can read a draft here once it is pushed. For images, put the file in `public/` and use `![Alt text](/my-image.png)`.
 
 ## 🎨 Customization
 

@@ -15,13 +15,18 @@ const Hero = () => (
       </span>
     </h1>
     <div className="hero-intro">
-      <p>
-        I’m a {JOB_TITLE} at {EMPLOYER}. Want to know how I got here? Keep
-        scrolling.
-      </p>
+      <div className="hero-hint">
+        <i className="scroll-cue" aria-hidden="true">
+          <b />
+        </i>
+        <p>
+          I’m a {JOB_TITLE} at {EMPLOYER}. Want to know how I got here? Keep
+          scrolling.
+        </p>
+      </div>
       <div className="buttons">
         <Button asChild size="lg" variant="inverse">
-          <a href="#story">Start the story</a>
+          <a href="#projects">See my projects</a>
         </Button>
         <Button asChild size="lg" variant="outline">
           <a href={`mailto:${EMAIL}`}>Email me</a>

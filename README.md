@@ -10,7 +10,7 @@ The home page tells a career as a scrolling story. Each chapter fills the screen
 
 - **Words:** edit `lib/resume.ts` to change chapters, projects, roles, skills, certifications and links.
 - **Pictures:** `components/story-scenes.tsx`. A new chapter needs a picture with the same id as its `scene`.
-- **Motion:** `app/story.css`. It is plain CSS that follows the scroll. Visitors who ask for reduced motion, and browsers without scroll-driven animation, see the finished pictures.
+- **Motion:** `app/story.css`. It is plain CSS that follows the scroll. Visitors who ask for reduced motion see the finished pictures. Browsers without scroll-driven animation play each picture once, when it comes into view.
 - **Colours:** the palette and the shadcn theme are at the top of `app/globals.css`. Give a section a colour with `data-tone`.
 - **Home page layout:** `app/home.css`.
 - **Font:** Anek Latin, loaded in `app/layout.tsx`.

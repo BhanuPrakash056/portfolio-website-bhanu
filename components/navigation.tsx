@@ -13,7 +13,6 @@ import {
 import { AUTHOR } from "@/lib/site";
 
 const NAV_ITEMS = [
-  { label: "Story", href: "/#story" },
   { label: "Projects", href: "/#projects" },
   { label: "Experience", href: "/#experience" },
   { label: "Skills", href: "/#skills" },

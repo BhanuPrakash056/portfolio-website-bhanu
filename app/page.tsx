@@ -3,6 +3,7 @@ import Experience from "@/components/experience";
 import Footer from "@/components/footer";
 import Hackathon from "@/components/hackathon";
 import Hero from "@/components/hero";
+import Motion from "@/components/motion";
 import Navigation from "@/components/navigation";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
@@ -27,6 +28,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <Motion />
     </>
   );
 }

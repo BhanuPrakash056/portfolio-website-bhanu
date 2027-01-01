@@ -92,8 +92,28 @@ main .section-title {
   justify-content: space-between;
   gap: 2rem 4rem;
 }
-.hero-intro p {
+.hero-hint {
+  display: flex;
   flex: 1 1 18rem;
+  align-items: center;
+  gap: 1.25rem;
+}
+/* The red block drops through its frame again and again: scroll down */
+.scroll-cue {
+  --drop: 2.5rem;
+  flex: none;
+  overflow: clip;
+  width: 1.625rem;
+  height: 4rem;
+  border: 2px solid #ffffff;
+  padding: 0.25rem;
+}
+.scroll-cue b {
+  display: block;
+  aspect-ratio: 1;
+  background: var(--red);
+}
+.hero-intro p {
   max-width: 25em;
   font-size: clamp(1.375rem, 2.2vw, 2rem);
   font-weight: 500;
@@ -380,6 +400,7 @@ main .section-title {
   flex-direction: column;
 }
 .role-bar {
+  position: relative;
   display: flex;
   flex: none;
   align-items: center;
@@ -397,11 +418,33 @@ main .role-bar h3 {
   letter-spacing: -0.025em;
   line-height: 1;
 }
+/* The whole bar can be pressed */
+.role-bar button {
+  cursor: pointer;
+}
+.role-bar button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.role-bar button:focus-visible {
+  outline: none;
+}
+.role-bar button:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: -5px;
+}
+@media (hover: hover) {
+  .role-bar:hover button {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
+  }
+}
 .role-body {
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
   gap: clamp(1.25rem, 3svh, 2.5rem) clamp(2rem, 5vw, 5rem);
   padding: clamp(1rem, 3svh, 2.5rem) var(--gutter) clamp(1.5rem, 4svh, 3rem);
 }
@@ -412,7 +455,7 @@ main .role-bar h3 {
 }
 .role-lead {
   max-width: 9em;
-  font-size: clamp(2.25rem, min(7vw, 10.5svh), 7rem);
+  font-size: clamp(2.25rem, min(7.6vw, 12svh), 8.5rem);
   font-stretch: 112%;
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -429,31 +472,6 @@ main .role-bar h3 {
 }
 .role-highlights li + li {
   border-top: 2px solid color-mix(in srgb, currentColor 30%, transparent);
-}
-.role-time {
-  grid-column: 1 / -1;
-  font-size: 1rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.role-track {
-  height: 1.25rem;
-  background: color-mix(in srgb, currentColor 22%, transparent);
-}
-.role-track i {
-  width: var(--length);
-  height: 100%;
-  margin-left: var(--start);
-  background: currentColor;
-}
-.role-years {
-  position: relative;
-  height: 1.5em;
-  margin-top: 0.375rem;
-}
-.role-years span {
-  position: absolute;
-  left: var(--at);
 }
 .education {
   display: grid;
@@ -485,17 +503,15 @@ main .role-bar h3 {
     --bar: 3rem;
   }
 }
-@media (max-height: 720px), (min-width: 47.5625rem) and (max-height: 790px) {
-  .role-time {
-    display: none;
-  }
-}
 
 /* iPads held upright */
 @media (orientation: portrait) and (min-width: 47.5625rem) {
+  .roles {
+    --tallest: 86rem;
+  }
   .role-body {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr;
   }
   .role-lead {
     font-size: min(9vw, 7svh);
@@ -624,7 +640,7 @@ main .role-bar h3 {
   }
   .role-body {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr;
     gap: 1rem;
     padding-block: 0.75rem 1.25rem;
   }
@@ -641,12 +657,6 @@ main .role-bar h3 {
   }
   .role-highlights li {
     padding-block: 0.5em;
-  }
-  .role-track {
-    height: 0.875rem;
-  }
-  .role-years {
-    font-size: 0.875rem;
   }
   .certifications {
     grid-template-columns: minmax(0, 1fr);

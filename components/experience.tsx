@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Words from "@/components/words";
 import { EDUCATION, ROLES } from "@/lib/resume";
 
 /** Months since year 0, so two dates can be subtracted. */
@@ -36,11 +37,15 @@ const Experience = () => (
             <div className="role-body">
               <div>
                 <p className="role-company">{role.company}</p>
-                <p className="role-lead">{role.lead}</p>
+                <p className="role-lead">
+                  <Words>{role.lead}</Words>
+                </p>
               </div>
               <ul className="role-highlights">
-                {role.highlights.map((item) => (
-                  <li key={item}>{item}</li>
+                {role.highlights.map((item, n) => (
+                  <li key={item} style={{ "--n": n } as CSSProperties}>
+                    {item}
+                  </li>
                 ))}
               </ul>
               <div className="role-time" aria-hidden="true">

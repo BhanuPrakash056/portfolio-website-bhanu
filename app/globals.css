@@ -43,6 +43,18 @@
   --radius: 0rem;
 }
 
+@media (max-width: 47.5rem) {
+  :root {
+    --header: 3.75rem;
+  }
+}
+/* Phones held sideways have little height to spare */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --header: 3.25rem;
+  }
+}
+
 [data-tone="blue"] {
   --focus: #ffffff;
   background: var(--blue);

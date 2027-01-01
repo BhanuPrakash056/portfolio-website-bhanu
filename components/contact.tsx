@@ -9,7 +9,7 @@ import {
 } from "@/lib/resume";
 
 const Contact = () => (
-  <section id="contact" className="contact" data-tone="blue">
+  <section id="contact" className="contact" data-tone="green">
     <h2>
       <Words>What is your team stuck on?</Words>
     </h2>

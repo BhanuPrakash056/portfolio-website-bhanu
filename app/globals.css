@@ -15,17 +15,17 @@
 
   /* The palette. Sections pick one with data-tone. Text and shapes are ink, and
      whatever sits on ink is paper. */
-  --night: #12142b;
+  --night: #10201a;
   --ink: var(--night);
   --paper: #ffffff;
-  --blue: #2335d8;
   --red: #ff4a25;
   --sun: #ffc21a;
   --pink: #ffb0cf;
-  --green: #0c6b47;
-  --fog: #eceef6;
-  /* The blue behind whole sections */
-  --deep: var(--blue);
+  --green: #0b6645;
+  --mint: #9fe5cd;
+  --fog: #f5f1e8;
+  /* The green behind whole sections */
+  --deep: var(--green);
 
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --header: 4.5rem;
@@ -43,12 +43,12 @@
   --secondary: var(--fog);
   --secondary-foreground: var(--foreground);
   --muted: var(--fog);
-  --muted-foreground: #50546e;
+  --muted-foreground: #4f5b55;
   --accent: var(--fog);
   --accent-foreground: var(--foreground);
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
-  --border: #cfd3e3;
+  --border: #d9d4c7;
   --input: var(--border);
   --ring: var(--focus);
   --radius: 0rem;
@@ -66,14 +66,9 @@
   }
 }
 
-[data-tone="blue"] {
-  --focus: #ffffff;
-  background: var(--deep);
-  color: #ffffff;
-}
 [data-tone="green"] {
   --focus: #ffffff;
-  background: var(--green);
+  background: var(--deep);
   color: #ffffff;
 }
 [data-tone="ink"] {
@@ -83,6 +78,10 @@
 }
 [data-tone="sun"] {
   background: var(--sun);
+  color: var(--ink);
+}
+[data-tone="mint"] {
+  background: var(--mint);
   color: var(--ink);
 }
 [data-tone="pink"] {
@@ -102,35 +101,32 @@
    behind, and the bright one moves into the text and shapes. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --deep: #1d2ba8;
+  --deep: #0a4a34;
   --focus: #ffffff;
-  --background: #0e1022;
-  --foreground: #f1f2fa;
-  --secondary: #1f2344;
-  --muted: #1f2344;
-  --muted-foreground: #a9aeca;
-  --accent: #1f2344;
+  --background: #0d1512;
+  --foreground: #f3f5ef;
+  --secondary: #1d2a24;
+  --muted: #1d2a24;
+  --muted-foreground: #a6b5ad;
+  --accent: #1d2a24;
   --destructive: #ff8a80;
   --destructive-foreground: var(--night);
-  --border: #343a66;
+  --border: #31443b;
 }
 [data-theme="dark"] main {
   background: var(--background);
 }
-[data-theme="dark"] [data-tone="green"] {
-  background: #0a4f35;
-}
 [data-theme="dark"] :is([data-tone="ink"], .site-footer) {
-  background: #070914;
+  background: #050a08;
 }
 [data-theme="dark"]
   :is(
     [data-tone="sun"],
     [data-tone="pink"],
+    [data-tone="mint"],
     [data-tone="red"],
     [data-tone="white"]
   ) {
-  --blue: #8b98ff;
   --green: #4fd39a;
 }
 [data-theme="dark"] [data-tone="sun"] {
@@ -146,6 +142,12 @@
   --fog: #5d2742;
   background: #43152d;
 }
+[data-theme="dark"] [data-tone="mint"] {
+  --ink: #9fe5cd;
+  --paper: #04211f;
+  --fog: #1b5450;
+  background: #0b3a38;
+}
 [data-theme="dark"] [data-tone="red"] {
   --ink: #ffb3a0;
   --paper: #2b0a03;
@@ -153,10 +155,10 @@
   background: #521709;
 }
 [data-theme="dark"] [data-tone="white"] {
-  --ink: #f1f2fa;
-  --paper: #0e1022;
-  --fog: #2b3058;
-  background: #1a1e3c;
+  --ink: #f3f5ef;
+  --paper: #0d1512;
+  --fog: #2c3f36;
+  background: #18241f;
 }
 
 @theme inline {
@@ -343,7 +345,7 @@
 }
 .header-button:hover {
   translate: none;
-  background: var(--blue);
+  background: var(--green);
   color: #ffffff;
 }
 .header-button:focus-visible {

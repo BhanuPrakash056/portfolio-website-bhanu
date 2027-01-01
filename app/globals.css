@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Skip the shadcn components the site doesn't use. Otherwise every one of them
+   adds its styles to the first page people load. Take a name off this list when
+   you start using that component. */
+@source not "../components/ui/{alert,alert-dialog,aspect-ratio,avatar,breadcrumb,button-group,calendar,carousel,chart,checkbox,collapsible,command,context-menu,dialog,drawer,dropdown-menu,empty,field,form,hover-card,input,input-group,input-otp,item,kbd,label,menubar,navigation-menu,pagination,popover,progress,radio-group,resizable,scroll-area,select,separator,sidebar,skeleton,slider,sonner,spinner,switch,table,tabs,textarea,toast,toaster,toggle,toggle-group,tooltip,use-mobile}.tsx";
+
 /* The site has one colour scheme, so shadcn's dark styles never apply. */
 @custom-variant dark (&:is(.dark *));
 

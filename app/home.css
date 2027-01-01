@@ -1,5 +1,165 @@
 /* The home page. Motion on the chapters is in story.css. */
 
+/* Loading screen: the red block climbs the steps until the page is ready, then
+   the steps drop away. Same blue as the opening, so a fast page just opens. */
+.loading {
+  display: none;
+}
+[data-loading] .loading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: block;
+  overflow: clip;
+  color: #ffffff;
+}
+[data-loading="on"] .loading {
+  background: var(--blue);
+}
+[data-loading="off"] .loading {
+  pointer-events: none;
+}
+.loading p {
+  position: absolute;
+  top: clamp(1.5rem, 4vw, 3.5rem);
+  left: var(--gutter);
+  max-width: 8em;
+  font-family: system-ui, sans-serif;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  animation: loading-in 0.3s 0.25s backwards;
+}
+[data-loading="off"] .loading p {
+  visibility: hidden;
+}
+.loading-steps {
+  --step: min(20vw, 15svh);
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+}
+.loading-steps i {
+  flex: 1;
+  height: calc(var(--n) * var(--step) * 0.7);
+  background: #ffffff;
+  animation: loading-step 0.5s calc(0.2s + var(--n) * 0.07s)
+    cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+}
+.loading-steps i:nth-child(1) {
+  --n: 1;
+}
+.loading-steps i:nth-child(2) {
+  --n: 2;
+}
+.loading-steps i:nth-child(3) {
+  --n: 3;
+}
+.loading-steps i:nth-child(4) {
+  --n: 4;
+}
+.loading-steps i:nth-child(5) {
+  --n: 5;
+}
+.loading-steps b {
+  --size: calc(var(--step) * 0.55);
+  position: absolute;
+  bottom: 0;
+  left: calc(10vw - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  background: var(--red);
+  transform: translateY(calc(var(--step) * -0.7));
+  animation:
+    loading-in 0.2s 0.5s backwards,
+    loading-climb 2.6s 0.6s infinite;
+}
+[data-loading="off"] .loading-steps {
+  transform: translateY(110%);
+  transition: transform 0.55s cubic-bezier(0.6, 0, 0.9, 0.5);
+}
+/* The opening waits for its turn */
+[data-loading="on"] .hero * {
+  animation-play-state: paused;
+}
+@keyframes loading-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes loading-step {
+  from {
+    transform: translateY(101%);
+  }
+}
+/* One hop to each step, then off the top and back to the first */
+@keyframes loading-climb {
+  0%,
+  7% {
+    transform: translate(0vw, calc(var(--step) * -0.7));
+  }
+  12% {
+    transform: translate(10vw, calc(var(--step) * -1.72));
+    animation-timing-function: ease-in;
+  }
+  18%,
+  25% {
+    transform: translate(20vw, calc(var(--step) * -1.4));
+  }
+  30% {
+    transform: translate(30vw, calc(var(--step) * -2.42));
+    animation-timing-function: ease-in;
+  }
+  36%,
+  43% {
+    transform: translate(40vw, calc(var(--step) * -2.1));
+  }
+  48% {
+    transform: translate(50vw, calc(var(--step) * -3.11));
+    animation-timing-function: ease-in;
+  }
+  54%,
+  61% {
+    transform: translate(60vw, calc(var(--step) * -2.8));
+  }
+  66% {
+    transform: translate(70vw, calc(var(--step) * -3.81));
+    animation-timing-function: ease-in;
+  }
+  72%,
+  79% {
+    transform: translate(80vw, calc(var(--step) * -3.5));
+  }
+  88% {
+    transform: translate(90vw, calc(var(--step) * -4.5));
+  }
+  94% {
+    opacity: 1;
+    transform: translate(110vw, calc(var(--step) * -3));
+  }
+  94.1% {
+    opacity: 0;
+    transform: translate(0, calc(var(--step) * -2.5));
+  }
+  94.2% {
+    opacity: 1;
+    transform: translate(0, calc(var(--step) * -2.5));
+  }
+  100% {
+    transform: translate(0, calc(var(--step) * -0.7));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-steps b {
+    animation: none;
+  }
+  [data-loading="off"] .loading-steps {
+    display: none;
+  }
+}
+
 main {
   background: var(--fog);
   overflow-x: clip;

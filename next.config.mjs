@@ -13,6 +13,9 @@ const config = {
   // Write blog/index.html instead of both blog.html and a blog/ folder
   trailingSlash: true,
   reactStrictMode: true,
+  // Put the styles in the page itself. Waiting for separate files left the
+  // screen white for seconds on a slow connection.
+  experimental: { inlineCss: true },
   typescript: {
     ignoreBuildErrors: false,
   },

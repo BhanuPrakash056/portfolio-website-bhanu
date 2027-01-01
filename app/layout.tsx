@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import { Anek_Latin, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import ErrorBoundary from "@/components/error-boundary";
+import ThemeScript from "@/components/theme-script";
 import { EMAIL, EMPLOYER, JOB_TITLE } from "@/lib/resume";
 import { SITE_URL } from "@/lib/site";
+import { THEME_COLOR } from "@/lib/theme";
 import "./globals.css";
 
 const anek = Anek_Latin({
@@ -122,7 +124,12 @@ export default function RootLayout({
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=5"
         />
-        <meta name="theme-color" content="#ffffff" />
+        <meta
+          name="theme-color"
+          content={THEME_COLOR.light}
+          suppressHydrationWarning
+        />
+        <ThemeScript />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="BP Portfolio" />

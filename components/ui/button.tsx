@@ -14,7 +14,7 @@ const buttonVariants = cva(
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
           "bg-transparent text-current inset-ring-[3px] inset-ring-current",
-        inverse: "bg-white text-foreground hover:bg-white/90",
+        inverse: "bg-white text-(--ink) hover:bg-white/90",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost:

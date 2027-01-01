@@ -235,7 +235,7 @@ export const ROLES: Role[] = [
   {
     id: "betsol",
     title: "Software Engineer Trainee",
-    company: "BETSOL",
+    company: "BETSOL, internship",
     period: "Jun to Jul 2022",
     from: [2022, 6],
     to: [2022, 7],

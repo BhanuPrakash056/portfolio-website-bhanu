@@ -29,8 +29,8 @@ export default function BlogPage() {
   const posts = getPosts();
 
   return (
-    <div className="mx-auto max-w-[33rem]">
-      <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+    <div className="mx-auto max-w-[38rem]">
+      <h1 className="blog-title">
         Blog
       </h1>
       {posts.length === 0 ? (
@@ -41,7 +41,7 @@ export default function BlogPage() {
         <ul className="mt-12 space-y-12">
           {posts.map((post) => (
             <li key={post.url}>
-              <h2 className="text-xl font-semibold leading-snug text-foreground break-words">
+              <h2 className="text-2xl font-semibold leading-snug text-foreground break-words">
                 <Link
                   href={getPostPath(post)}
                   className="underline-offset-4 hover:text-primary hover:underline"
@@ -49,7 +49,7 @@ export default function BlogPage() {
                   {post.data.title}
                 </Link>
               </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-1 text-base text-muted-foreground">
                 <time dateTime={post.data.date.toISOString().slice(0, 10)}>
                   {formatDate(post.data.date)}
                 </time>

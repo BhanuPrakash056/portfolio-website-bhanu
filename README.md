@@ -1,42 +1,29 @@
 # Portfolio Website - Bhanu Prakash R
 
-A modern, responsive portfolio website built with Next.js, showcasing professional experience, skills, and projects with smooth animations and an elegant dark theme design.
+The portfolio and blog of Bhanu Prakash R, a static Next.js site.
 
-## 🚀 Live Demo
+Live at [bhanuprakash.co.in](https://bhanuprakash.co.in).
 
-- **GitHub Pages**: [https://bhanuprakash056.github.io/portfolio-website-bhanu/](https://bhanuprakash056.github.io/portfolio-website-bhanu/)
+## Design
 
-## ✨ Features
+The home page tells a career as a scrolling story. Each chapter fills the screen with one colour and has one picture. The red block in every picture is one piece of work: it starts stuck and ends done.
 
-- **Modern Design**: Clean, professional dark theme with gradient accents
-- **Smooth Animations**: Framer Motion powered transitions and interactions
-- **Responsive Layout**: Fully responsive design optimized for all devices
-- **Performance Optimized**: Static site generation for lightning-fast load times
-- **Interactive Components**:
-  - Dynamic typing effect for role titles
-  - Animated loading screen
-  - Floating particle effects
-  - Smooth scroll navigation
-  - Hover effects and micro-interactions
-- **Sections**:
-  - Hero with animated introduction
-  - About with certifications
-  - Professional experience timeline
-  - Skills categorization
-  - Contact form
-  - Footer with social links
+- **Words:** edit `lib/resume.ts` to change chapters, projects, roles, skills, certifications and links.
+- **Pictures:** `components/story-scenes.tsx`. A new chapter needs a picture with the same id as its `scene`.
+- **Motion:** `app/story.css`. It is plain CSS that follows the scroll. Visitors who ask for reduced motion, and browsers without scroll-driven animation, see the finished pictures.
+- **Colours:** the palette and the shadcn theme are at the top of `app/globals.css`. Give a section a colour with `data-tone`.
+- **Home page layout:** `app/home.css`.
+- **Font:** Anek Latin, loaded in `app/layout.tsx`.
 
-## 🛠️ Tech Stack
+The buttons, badges, cards and phone menu are [shadcn/ui](https://ui.shadcn.com/) components in `components/ui`, restyled to match. Running `shadcn add` again on `button` or `badge` overwrites that styling.
 
-- **Framework**: [Next.js 16](https://nextjs.org/) with App Router
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **UI Components**: [Radix UI](https://www.radix-ui.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Analytics**: [Vercel Analytics](https://vercel.com/analytics)
-- **Package Manager**: [pnpm](https://pnpm.io/)
-- **Deployment**: GitHub Pages / Vercel
+## Tech stack
+
+- [Next.js 16](https://nextjs.org/) with the App Router and static export
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Fumadocs](https://fumadocs.dev/) for the blog content
+- [pnpm](https://pnpm.io/)
 
 ## 📦 Installation
 
@@ -92,25 +79,30 @@ The project is configured for automatic deployment to GitHub Pages via GitHub Ac
 portfolio-website-bhanu/
 ├── app/
 │   ├── blog/                 # Blog list, post page, styles and RSS feed
-│   ├── globals.css          # Global styles and Tailwind imports
+│   ├── globals.css           # Colours and shared styles
+│   ├── home.css              # Home page styles
+│   ├── story.css             # Chapter layout and motion
 │   ├── layout.tsx            # Root layout with metadata
 │   ├── page.tsx              # Main page component
 │   └── sitemap.ts            # SEO sitemap
 ├── components/
-│   ├── about.tsx             # About section
-│   ├── contact.tsx           # Contact form section
+│   ├── contact.tsx           # Contact section
 │   ├── error-boundary.tsx    # Error boundary wrapper
-│   ├── experience.tsx        # Experience timeline
-│   ├── footer.tsx            # Footer with links
-│   ├── hero.tsx              # Hero section with animations
-│   ├── loading-screen.tsx    # Initial loading animation
-│   ├── navigation.tsx        # Fixed navigation bar
-│   ├── skills.tsx            # Skills grid
-│   └── ui/                   # Reusable UI components
+│   ├── experience.tsx        # Roles and education
+│   ├── footer.tsx            # Footer
+│   ├── hackathon.tsx         # The hackathon project
+│   ├── hero.tsx              # Opening
+│   ├── navigation.tsx        # Header and phone menu
+│   ├── projects.tsx          # Project cards
+│   ├── skills.tsx            # Skills and certifications
+│   ├── story.tsx             # The chapters
+│   ├── story-scenes.tsx      # One picture per chapter
+│   └── ui/                   # shadcn/ui components
 ├── content/
 │   └── blog/                 # Blog posts (.mdx)
 ├── lib/
 │   ├── blog.ts               # Loads posts and filters drafts
+│   ├── resume.ts             # Story, projects, roles, skills and links
 │   ├── performance.ts        # Performance utilities
 │   └── utils.ts              # Helper functions
 ├── public/
@@ -151,40 +143,7 @@ portfolio-website-bhanu/
 
 ## 🎨 Customization
 
-### Update Personal Information
-
-1. **Hero Section** - `components/hero.tsx`
-   - Name, roles, description
-   - Social media links
-   - Resume link
-
-2. **Experience** - `components/experience.tsx`
-   - Add/edit job positions
-   - Update dates and descriptions
-
-3. **Skills** - `components/skills.tsx`
-   - Modify skill categories
-   - Add/remove technologies
-
-4. **About** - `components/about.tsx`
-   - Update bio and certifications
-
-5. **Contact** - `components/contact.tsx`
-   - Change contact information
-   - Integrate form backend (EmailJS, Formspree, etc.)
-
-### Colors & Theme
-
-Edit `app/globals.css` to customize the color scheme:
-
-```css
-:root {
-  --background: oklch(0.08 0 0);
-  --foreground: oklch(0.95 0 0);
-  --primary: oklch(0.5 0.15 262);
-  /* ... */
-}
-```
+The chapters, projects, roles, skills, certifications and links are all in `lib/resume.ts`. The opening line is in `components/hero.tsx`.
 
 ### Metadata & SEO
 
@@ -220,14 +179,12 @@ This project is open source and available under the [MIT License](LICENSE).
 
 - GitHub: [@BhanuPrakash056](https://github.com/BhanuPrakash056)
 - LinkedIn: [bhanuprakash-r](https://linkedin.com/in/bhanuprakash-r)
-- Email: bp71712@gmail.com
+- Email: bhanuprakashr129@gmail.com
 
 ## 🙏 Acknowledgments
 
 - Built with [Next.js](https://nextjs.org/)
-- UI components from [Radix UI](https://www.radix-ui.com/)
 - Icons from [Lucide](https://lucide.dev/)
-- Animations powered by [Framer Motion](https://www.framer.com/motion/)
 
 ---
 

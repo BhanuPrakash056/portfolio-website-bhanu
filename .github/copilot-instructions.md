@@ -1,13 +1,13 @@
 # GitHub Copilot Instructions
 
 ## Project Overview
-This is a modern portfolio website built with Next.js 14+, TypeScript, Tailwind CSS, and Framer Motion. The project showcases professional experience, skills, and projects for Bhanu Prakash R, a Full Stack Software Engineer.
+This is a modern portfolio website built with Next.js 14+, TypeScript, Tailwind CSS and shadcn/ui. The project showcases professional experience, skills, and projects for Bhanu Prakash R, a Full Stack Software Engineer.
 
 ## Tech Stack
 - **Framework**: Next.js 14+ (App Router)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS with custom theme
-- **Animations**: Framer Motion
+- **Animations**: Scroll-driven CSS
 - **UI Components**: Shadcn/ui components
 - **Package Manager**: pnpm
 
@@ -51,17 +51,12 @@ export default ComponentName;
 - Use Tailwind CSS utility classes
 - Follow mobile-first responsive design
 - Use CSS custom properties for theme colors
-- Prefer Tailwind's gradient utilities (bg-gradient-to-*)
 - Use consistent spacing scale (4, 6, 8, 12, 16, 20, etc.)
 - Apply proper color opacity with /10, /20, /50, etc.
 
 ### Animation
-- Use Framer Motion for complex animations
-- Use `motion` components for animated elements
-- Leverage `useInView` hook for scroll animations
-- Add `whileHover` and `whileTap` for interactive elements
-- Use staggered animations for lists
-- Keep animation durations reasonable (0.3s - 0.8s)
+- Scroll-driven CSS in `app/story.css`, with the finished state as the default
+- Respect `prefers-reduced-motion`
 
 ### File Organization
 - Components in `/components` directory
@@ -78,11 +73,9 @@ export default ComponentName;
 - Prefix custom hooks with `use` (e.g., `useMobile`, `useToast`)
 
 ### Color Theme
-- Primary: Cyan/Teal shades (oklch(0.65 0.22 195))
-- Secondary: Purple shades (oklch(0.55 0.20 285))
-- Accent: Bright teal/emerald (oklch(0.70 0.25 170))
-- Background: Dark with subtle color tints
-- Use gradients for visual interest
+- One light colour scheme, no dark mode
+- The palette is at the top of `app/globals.css`: ink, blue, red, sun, pink, green, fog
+- Flat colour and square corners, no gradients or glows
 
 ### Accessibility
 - Include proper ARIA labels
@@ -126,13 +119,13 @@ export default ComponentName;
 ## Project-Specific Guidelines
 
 ### Contact Information
-- Email: bp71712@gmail.com
+- Email: bhanuprakashr129@gmail.com
 - GitHub: https://github.com/bhanuprakash056
 - LinkedIn: https://linkedin.com/in/bhanuprakash-r
 
 ### Professional Details
 - Current Company: Elanco
-- Current Role: Software Engineer - I
+- Current Role: Senior Platform Engineer
 - Location: Use appropriate location context
 
 ### Content Guidelines

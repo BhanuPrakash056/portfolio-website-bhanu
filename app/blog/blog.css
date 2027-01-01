@@ -5,20 +5,17 @@ html:has(.blog-shell) {
   scroll-behavior: auto;
 }
 
-.blog-shell :focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-.blog-shell main:focus-visible {
-  outline: none;
+.blog-title {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
 }
 
 .post-body {
-  color: color-mix(in oklab, var(--foreground) 88%, transparent);
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: 1.25rem;
+  line-height: 1.65;
   overflow-wrap: break-word;
 }
 
@@ -31,22 +28,25 @@ html:has(.blog-shell) {
   font-weight: 600;
   line-height: 1.35;
   text-wrap: balance;
-  scroll-margin-top: 1rem;
+  scroll-margin-top: 1.5rem;
 }
 
 .post-body > :is(h1, h2):not(.sr-only) {
   margin-top: 3rem;
-  font-size: 1.5rem;
+  font-size: 1.875rem;
+  font-stretch: 108%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .post-body > h3 {
   margin-top: 2.25rem;
-  font-size: 1.25rem;
+  font-size: 1.4375rem;
 }
 
 .post-body > :is(h4, h5, h6) {
   margin-top: 2rem;
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
 }
 
 .post-body > :is(h1, h2, h3, h4, h5, h6) + * {
@@ -119,7 +119,7 @@ html:has(.blog-shell) {
 
 /* Quotes and rules */
 .post-body blockquote {
-  border-left: 2px solid var(--primary);
+  border-left: 4px solid var(--primary);
   padding-left: 1.25rem;
   color: var(--muted-foreground);
 }
@@ -181,7 +181,7 @@ html:has(.blog-shell) {
 
 /* Code */
 .post-body :is(code, kbd, samp) {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 .post-body :not(pre) > :is(code, kbd, samp) {
@@ -205,12 +205,11 @@ html:has(.blog-shell) {
   tab-size: 2;
 }
 
-/* Both site themes have a dark background, so both use the dark code colours. */
 .post-body pre.shiki {
-  background: var(--shiki-dark-bg);
-  color: var(--shiki-dark);
+  background: var(--shiki-light-bg);
+  color: var(--shiki-light);
 }
 
 .post-body pre.shiki span {
-  color: var(--shiki-dark);
+  color: var(--shiki-light);
 }

@@ -1,0 +1,616 @@
+/* The home page. Motion on the chapters is in story.css. */
+
+main {
+  background: var(--fog);
+  overflow-x: clip;
+}
+main i {
+  display: block;
+}
+main :is(h1, h2, h3) {
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.section {
+  padding: clamp(5.5rem, 10vw, 10rem) var(--gutter);
+}
+main .section-title {
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  font-size: clamp(3.75rem, 13vw, 13rem);
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+}
+
+/* Hero */
+.hero {
+  --focus: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3.5rem;
+  min-height: calc(100svh - var(--header));
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter) clamp(3rem, 5vw, 5.5rem);
+  background: var(--blue);
+  color: #ffffff;
+}
+@media (min-height: 1500px) {
+  .hero {
+    min-height: 50rem;
+  }
+}
+.hero h1 {
+  font-size: clamp(3.25rem, min(17vw, 25svh), 18rem);
+  font-stretch: 105%;
+  letter-spacing: -0.055em;
+  line-height: 0.8;
+}
+.hey {
+  display: block;
+  margin-bottom: 0.25em;
+  font-size: clamp(2.125rem, 5vw, 5rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.3em;
+  padding-top: 0.06em;
+}
+.line > span {
+  display: block;
+  position: relative;
+  width: max-content;
+}
+.full-stop {
+  position: absolute;
+  left: calc(100% + 0.1em);
+  bottom: 0.1em;
+  width: 0.2em;
+  height: 0.2em;
+  background: var(--red);
+}
+.hero-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem 4rem;
+}
+.hero-intro p {
+  flex: 1 1 18rem;
+  max-width: 25em;
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Hackathon */
+.hackathon h2 {
+  max-width: 11em;
+  font-size: clamp(2.875rem, 9vw, 9rem);
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+.hackathon .badges {
+  margin-top: 2rem;
+}
+.pipeline {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: clamp(4rem, 7vw, 7rem);
+  font-size: clamp(1.125rem, 2.4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  --stop: clamp(4rem, 7vw, 6rem);
+  --work: calc(var(--stop) * 0.6);
+}
+.pipeline-track {
+  position: absolute;
+  inset: calc(var(--stop) * 0.4) 0 auto;
+  height: calc(var(--stop) * 0.2);
+  background: #4a5aea;
+}
+.pipeline-track i {
+  height: 100%;
+  background: var(--sun);
+}
+.pipeline-stop {
+  position: relative;
+}
+.pipeline-stop::before {
+  content: "";
+  display: block;
+  width: var(--stop);
+  height: var(--stop);
+  margin-bottom: 1rem;
+  background: #ffffff;
+}
+.pipeline-stop:nth-child(3) {
+  text-align: center;
+}
+.pipeline-stop:nth-child(3)::before {
+  margin-inline: auto;
+}
+.pipeline-stop:nth-child(4) {
+  text-align: right;
+}
+.pipeline-stop:nth-child(4)::before {
+  margin-left: auto;
+  background: var(--sun);
+}
+.pipeline-work {
+  position: absolute;
+  top: calc(var(--stop) * 0.2);
+  right: calc(var(--stop) * 0.2);
+  width: var(--work);
+  height: var(--work);
+  background: var(--red);
+}
+
+/* Projects */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.project-card {
+  justify-content: space-between;
+  gap: 2.5rem;
+  height: 100%;
+  min-height: 32.5rem;
+  border: 0;
+  padding: 2rem;
+  box-shadow: none;
+}
+.project-card[data-tone] {
+  color: inherit;
+}
+.project-card:is([data-tone="blue"], [data-tone="green"], [data-tone="ink"]) {
+  color: #ffffff;
+}
+.project-card h3 {
+  font-size: 2.375rem;
+  line-height: 1;
+}
+.project-card [data-slot="card-description"] {
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.project-card .badges {
+  margin-top: 1.25rem;
+}
+
+.glyph {
+  position: relative;
+  width: 170px;
+  height: 170px;
+}
+.glyph i {
+  position: absolute;
+  font-style: normal;
+}
+[data-glyph="steps"] i {
+  width: 78px;
+  height: 78px;
+  background: #ffffff;
+}
+[data-glyph="steps"] i:nth-child(1) {
+  background: var(--red);
+}
+[data-glyph="steps"] i:nth-child(2) {
+  left: 46px;
+  top: 46px;
+}
+[data-glyph="steps"] i:nth-child(3) {
+  left: 92px;
+  top: 92px;
+  background: var(--sun);
+}
+[data-glyph="four"] i {
+  width: 80px;
+  height: 80px;
+  background: var(--ink);
+}
+[data-glyph="four"] i:nth-child(1) {
+  background: var(--red);
+}
+[data-glyph="four"] i:nth-child(2) {
+  right: 0;
+}
+[data-glyph="four"] i:nth-child(3) {
+  bottom: 0;
+  background: var(--blue);
+}
+[data-glyph="four"] i:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  background: #ffffff;
+}
+[data-glyph="bars"] i {
+  bottom: 0;
+  width: 26px;
+  background: #ffffff;
+  transform-origin: bottom;
+}
+[data-glyph="bars"] i:nth-child(1) {
+  height: 60px;
+}
+[data-glyph="bars"] i:nth-child(2) {
+  left: 36px;
+  height: 110px;
+}
+[data-glyph="bars"] i:nth-child(3) {
+  left: 72px;
+  height: 80px;
+  background: var(--sun);
+}
+[data-glyph="bars"] i:nth-child(4) {
+  left: 108px;
+  height: 150px;
+}
+[data-glyph="bars"] i:nth-child(5) {
+  left: 144px;
+  height: 170px;
+  background: var(--red);
+}
+[data-glyph="loop"] {
+  border: 34px solid var(--ink);
+}
+[data-glyph="loop"] i {
+  top: -34px;
+  right: -34px;
+  width: 34px;
+  height: 34px;
+  background: var(--red);
+}
+[data-glyph="gate"] i {
+  width: 42px;
+  height: 170px;
+  background: #ffffff;
+}
+[data-glyph="gate"] i:nth-child(2) {
+  left: 64px;
+  top: 53px;
+  height: 64px;
+  background: var(--red);
+}
+[data-glyph="gate"] i:nth-child(3) {
+  right: 0;
+}
+[data-glyph="flip"] i {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 120px;
+  padding-top: 12px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 92px;
+  font-weight: 800;
+  line-height: 1;
+}
+[data-glyph="flip"] i:nth-child(2) {
+  left: 66px;
+  top: 50px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card {
+    transition: transform 0.35s cubic-bezier(0.2, 1.3, 0.4, 1);
+  }
+  .glyph,
+  .glyph i {
+    transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.4, 1);
+  }
+  .project-card:hover {
+    transform: translateY(-10px);
+  }
+  .project-card:hover [data-glyph="steps"] i:nth-child(1) {
+    transform: translateX(92px);
+  }
+  .project-card:hover [data-glyph="steps"] i:nth-child(3) {
+    transform: translateX(-92px);
+  }
+  .project-card:hover [data-glyph="four"] {
+    transform: rotate(90deg);
+  }
+  .project-card:hover [data-glyph="bars"] i:nth-child(odd) {
+    transform: scaleY(0.5);
+  }
+  .project-card:hover [data-glyph="bars"] i:nth-child(1) {
+    transform: scaleY(2.4);
+  }
+  .project-card:hover [data-glyph="loop"] i {
+    transform: translateY(136px);
+  }
+  .project-card:hover [data-glyph="gate"] i:nth-child(2) {
+    transform: translateX(64px);
+  }
+  .project-card:hover [data-glyph="flip"] i:nth-child(2) {
+    transform: translate(-40px, -30px);
+  }
+}
+
+/* Experience. Each job is a full-width panel with its name on a bar at the
+   top. On screens tall enough to fit them, the panels stack and the bars stay. */
+.experience {
+  background: #ffffff;
+}
+.experience > .section-title {
+  margin-bottom: 0;
+  padding: clamp(5.5rem, 10vw, 10rem) var(--gutter) clamp(2.5rem, 5vw, 4.5rem);
+}
+.roles {
+  --bar: 3.75rem;
+}
+.role {
+  display: flex;
+  flex-direction: column;
+}
+.role-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--bar);
+  padding-inline: var(--gutter);
+  border-top: 2px solid currentColor;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+main .role-bar h3 {
+  font-size: clamp(1.0625rem, 2vw, 1.75rem);
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.role-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: clamp(1.25rem, 3svh, 2.5rem) clamp(2rem, 5vw, 5rem);
+  padding: clamp(1rem, 3svh, 2.5rem) var(--gutter) clamp(1.5rem, 4svh, 3rem);
+}
+.role-company {
+  margin-bottom: 1rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.role-lead {
+  max-width: 9em;
+  font-size: clamp(2.25rem, min(7vw, 10.5svh), 7rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+.role-highlights {
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.role-highlights li {
+  padding-block: 0.7em;
+}
+.role-highlights li + li {
+  border-top: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.role-time {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.role-track {
+  height: 1.25rem;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.role-track i {
+  width: var(--length);
+  height: 100%;
+  margin-left: var(--start);
+  background: currentColor;
+}
+.role-years {
+  position: relative;
+  height: 1.5em;
+  margin-top: 0.375rem;
+}
+.role-years span {
+  position: absolute;
+  left: var(--at);
+}
+.education {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(4.5rem, 8vw, 8rem) var(--gutter) clamp(5.5rem, 10vw, 10rem);
+}
+.education h3 {
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+.education p {
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-weight: 500;
+}
+.education b {
+  display: block;
+  max-width: 14em;
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.25rem, 5.4vw, 6rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+@media (min-width: 47.5625rem) and (max-height: 790px) {
+  .roles {
+    --bar: 3rem;
+  }
+}
+@media (max-height: 720px), (min-width: 47.5625rem) and (max-height: 790px) {
+  .role-time {
+    display: none;
+  }
+}
+
+/* Skills */
+.skills {
+  overflow-x: clip;
+}
+.skill-rows {
+  display: grid;
+  gap: clamp(0.5rem, 1.4vw, 1.25rem);
+  font-size: clamp(3rem, 8.6vw, 8.5rem);
+  font-stretch: 108%;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.skill-rows ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.28em;
+}
+.skill-rows .dot {
+  width: 0.3em;
+  height: 0.3em;
+  background: var(--red);
+}
+.skill-rows ul:nth-child(2) .dot {
+  background: var(--blue);
+}
+.skill-rows ul:nth-child(3) .dot {
+  background: var(--green);
+}
+.certifications {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 4.5rem;
+}
+.certifications b {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Contact */
+.contact {
+  overflow: clip;
+  padding: clamp(5.5rem, 10vw, 10rem) var(--gutter) 0;
+}
+.contact h2 {
+  font-size: clamp(3.75rem, 11.5vw, 12rem);
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+}
+.contact p {
+  margin-top: 2.5rem;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 500;
+}
+.contact-email {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-block: 1.25rem 2.5rem;
+  font-size: clamp(1.25rem, 5.4vw, 5.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
+}
+.pile {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  height: clamp(9.5rem, 19vw, 19rem);
+  margin-top: 2.5rem;
+}
+.pile i {
+  width: clamp(3.5rem, 11vw, 10.5rem);
+  aspect-ratio: 1;
+  background: var(--sun);
+}
+.pile i:nth-child(2) {
+  background: var(--pink);
+}
+.pile i:nth-child(3) {
+  background: var(--green);
+}
+.pile i:nth-child(4) {
+  background: #ffffff;
+}
+.pile i:nth-child(5) {
+  background: var(--red);
+}
+
+@media (max-width: 62.5rem) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 47.5rem) {
+  .roles {
+    --bar: 2.75rem;
+  }
+  .role-bar {
+    font-size: 0.9375rem;
+  }
+  .role-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 1rem;
+    padding-block: 0.75rem 1.25rem;
+  }
+  .role-company {
+    margin-bottom: 0.5rem;
+    font-size: 1.0625rem;
+  }
+  .role-lead {
+    font-size: clamp(2rem, min(10vw, 6svh), 3.25rem);
+  }
+  .role-highlights {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .role-highlights li {
+    padding-block: 0.5em;
+  }
+  .role-track {
+    height: 0.875rem;
+  }
+  .role-years {
+    font-size: 0.875rem;
+  }
+  .project-grid,
+  .certifications {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-card {
+    min-height: 26rem;
+  }
+  .contact-email {
+    font-size: min(6.3vw, 2.5rem);
+  }
+}

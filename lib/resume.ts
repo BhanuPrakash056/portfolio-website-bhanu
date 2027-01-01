@@ -25,6 +25,8 @@ export interface Chapter {
   when: string;
   title: string;
   text: string;
+  /** What it was built with */
+  tech?: string[];
 }
 
 /** Oldest first. Each chapter has a picture with the same id. */
@@ -34,14 +36,15 @@ export const CHAPTERS: Chapter[] = [
     tone: "sun",
     when: "Where it began",
     title: "I started at REVA University.",
-    text: "I did my BTech in computer science and engineering, here in Bengaluru.",
+    text: "I studied computer science in Bengaluru and got hooked on blockchain. I built projects on an Ethereum testnet and, at the REVA Hack hackathon, made my own Reva Coin.",
   },
   {
     scene: "onboarding",
     tone: "pink",
     when: "2022, intern at BETSOL",
     title: "Then I got new people started.",
-    text: "At my first internship, I built an onboarding portal from scratch for more than 100 new employees.",
+    text: "HR checked every new joiner’s documents by hand, email by email. I built one portal where joiners upload and HR approves. Most of the work was in the back end.",
+    tech: ["React", "Chakra UI", "Node.js", "Express", "Postgres", "AWS S3"],
   },
   {
     scene: "releases",
@@ -242,8 +245,9 @@ export const ROLES: Role[] = [
     tone: "pink",
     lead: "Onboarding, built from scratch.",
     highlights: [
-      "Built an employee onboarding portal from scratch with React, Node.js and PostgreSQL.",
-      "Connected AWS for email notifications, document storage and serverless jobs.",
+      "Built one portal where new joiners upload documents and HR approves them, instead of by email.",
+      "Focused on the back end, with Node.js, Express, PostgreSQL and sign-in with salted password hashing.",
+      "Used React and Chakra UI for the front end, and AWS for storage and email notifications.",
     ],
   },
 ];

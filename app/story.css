@@ -54,6 +54,9 @@
   font-weight: 500;
   line-height: 1.4;
 }
+.chapter-tech {
+  margin-top: 1.5rem;
+}
 .scene {
   position: relative;
   justify-self: center;
@@ -76,12 +79,16 @@
   transform-box: fill-box;
   transform-origin: left;
 }
-.scene :is(.hours, .leaver) {
+.scene :is(.email, .coin) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.scene :is(.hours, .leaver, .email, .before) {
   opacity: 0;
 }
 .head-count {
   position: absolute;
-  left: 66%;
+  left: 69%;
   top: 36%;
   font-size: clamp(1.125rem, 1.9vw, 1.75rem);
   font-weight: 700;
@@ -120,11 +127,33 @@
     margin-top: clamp(1rem, 2.4svh, 2rem);
     font-size: clamp(1.0625rem, min(2.6svh, 5vw), 1.75rem);
   }
+  .chapter-tech {
+    margin-top: clamp(0.75rem, 2svh, 1.5rem);
+  }
   .scene {
     width: min(100%, 46svh);
   }
+  .stage:has(.chapter-tech) .scene {
+    width: min(100%, 38svh);
+  }
   .head-count {
     font-size: clamp(1.125rem, 3vw, 1.75rem);
+  }
+}
+
+/* Short or narrow phones have no room for full-size labels */
+@media (orientation: portrait) and (max-width: 47.5rem) {
+  .chapter-tech {
+    gap: 0.375rem;
+  }
+  .chapter-tech [data-slot="badge"] {
+    padding: 0.125rem 0.4375rem;
+    font-size: 0.875rem;
+  }
+}
+@media (orientation: portrait) and (max-height: 630px) {
+  .chapter-tech {
+    display: none;
   }
 }
 
@@ -146,6 +175,9 @@
     font-size: 1.0625rem;
     line-height: 1.3;
   }
+  .chapter-tech {
+    display: none;
+  }
   .scene {
     width: min(100%, 72svh);
   }
@@ -158,45 +190,62 @@
   --from: 5;
   --to: 75;
 }
+.email {
+  --name: file-away;
+  --ease: ease-in-out;
+  --from: calc(8 + var(--i) * 4);
+  --to: calc(20 + var(--i) * 4);
+}
+.before {
+  --name: fade-out;
+  --from: 30;
+  --to: 36;
+}
+.coin {
+  --name: spin-in;
+  --ease: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --from: 45;
+  --to: 57;
+}
 .onboard {
   --name: onboard;
   --ease: ease-in-out;
-  --from: 5;
-  --to: 50;
+  --from: 32;
+  --to: 64;
 }
 .tick {
   --name: pop;
   --ease: cubic-bezier(0.3, 1.6, 0.5, 1);
-  --from: 14;
-  --to: 20;
+  --from: 41;
+  --to: 46;
 }
 .tick-2 {
-  --from: 25;
-  --to: 31;
+  --from: 49;
+  --to: 54;
 }
 .tick-3 {
-  --from: 36;
-  --to: 42;
+  --from: 57;
+  --to: 62;
 }
 .ready {
   --name: grow;
-  --from: 46;
-  --to: 54;
+  --from: 61;
+  --to: 68;
 }
 .ready-label {
   --name: fade-in;
-  --from: 52;
-  --to: 57;
+  --from: 66;
+  --to: 70;
 }
 .head-count {
   --name: fade-in;
-  --from: 54;
-  --to: 58;
+  --from: 66;
+  --to: 70;
 }
 .head-count b {
   --name: count;
-  --from: 57;
-  --to: 86;
+  --from: 68;
+  --to: 88;
 }
 .hours {
   --name: fade-out;
@@ -267,6 +316,9 @@
   .full-stop {
     animation: drop 1.1s 0.85s cubic-bezier(0.4, 0, 0.5, 1) backwards;
   }
+  .scroll-cue b {
+    animation: cue 1.8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  }
   .agent {
     animation: agent-1 7s linear infinite;
   }
@@ -283,62 +335,139 @@
     --top: calc(var(--header) + var(--i) * var(--bar));
     position: sticky;
     top: var(--top);
-    min-height: calc(min(100svh, 56rem) - var(--top));
+    min-height: calc(min(100svh, var(--tallest, 56rem)) - var(--top));
   }
 }
 
-/* Without scroll-driven animation, each picture plays once when it comes into
-   view. story.tsx sets these attributes only in browsers that need them. */
+/* Plays once, when a part comes into view. components/motion.tsx holds each
+   part still until then, and marks it with data-seen. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-play="ready"]
-    .chapter
-    :is(
-      .climb,
-      .onboard,
-      .tick,
-      .ready,
-      .ready-label,
-      .head-count,
-      .head-count b,
-      .hours,
-      .minutes,
-      .track,
-      .live,
-      .release,
-      .leaver,
-      .carry,
-      .move
-    ) {
-    animation: var(--name) var(--ease, linear)
-      calc((var(--to) - var(--from)) * 40ms) calc(var(--from) * 40ms) both
-      paused;
+  [data-motion] {
+    --run: paused;
   }
-  [data-play="ready"]
-    .chapter[data-seen]
-    :is(
-      .climb,
-      .onboard,
-      .tick,
-      .ready,
-      .ready-label,
-      .head-count,
-      .head-count b,
-      .hours,
-      .minutes,
-      .track,
-      .live,
-      .release,
-      .leaver,
-      .carry,
-      .move
-    ) {
-    animation-play-state: running;
+  [data-motion] [data-seen] {
+    --run: running;
+  }
+
+  .word > span {
+    animation: word-up 0.8s calc(0.1s + var(--w) * 0.09s)
+      cubic-bezier(0.2, 1.1, 0.3, 1) backwards var(--run, running);
+  }
+  .chapter-text {
+    animation: rise-in 0.7s 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards
+      var(--run, running);
+  }
+  .scene > svg {
+    animation: scene-in 0.9s 0.15s cubic-bezier(0.2, 1.3, 0.4, 1) backwards
+      var(--run, running);
+  }
+  main .section-title {
+    animation: widen 1.1s cubic-bezier(0.3, 1.6, 0.5, 1) backwards
+      var(--run, running);
+  }
+
+  .project-card {
+    --tilt: -12deg;
+    animation: deal 0.9s cubic-bezier(0.2, 1.2, 0.35, 1) backwards
+      var(--run, running);
+  }
+  .project-grid li:nth-child(3n + 2) .project-card {
+    --tilt: 9deg;
+    animation-delay: 0.12s;
+  }
+  .project-grid li:nth-child(3n) .project-card {
+    --tilt: 15deg;
+    animation-delay: 0.24s;
+  }
+  .glyph,
+  .glyph i {
+    animation: play 2.6s 0.9s ease-in-out 3 backwards var(--run, running);
+  }
+
+  .pipeline-track i {
+    transform-origin: left;
+    animation: grow 2.4s 0.3s ease-in-out backwards var(--run, running);
+  }
+  .pipeline-work {
+    animation: ship 2.4s 0.3s ease-in-out backwards var(--run, running);
+  }
+  .pipeline-stop:nth-child(4)::before {
+    animation: land 0.6s 2.5s ease-out backwards var(--run, running);
+  }
+
+  .role-highlights li {
+    animation: slide-in 0.7s calc(0.25s + var(--n) * 0.12s)
+      cubic-bezier(0.2, 1.1, 0.3, 1) backwards var(--run, running);
+  }
+  .role-track i {
+    transform-origin: left;
+    animation: grow 0.9s 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) backwards
+      var(--run, running);
+  }
+  .skill-rows ul {
+    --side: -60vw;
+    animation: from-side 1s cubic-bezier(0.2, 1, 0.3, 1) backwards
+      var(--run, running);
+  }
+  .skill-rows ul:nth-child(2) {
+    --side: 60vw;
+  }
+  .pile i {
+    animation: fall 0.9s calc(var(--n) * 0.12s) cubic-bezier(0.5, 0, 0.6, 1)
+      backwards var(--run, running);
+  }
+
+  /* Browsers without scroll-driven animation play the pictures on a timer */
+  @supports not (animation-timeline: view()) {
+    .chapter
+      :is(
+        .climb,
+        .coin,
+        .email,
+        .before,
+        .onboard,
+        .tick,
+        .ready,
+        .ready-label,
+        .head-count,
+        .head-count b,
+        .hours,
+        .minutes,
+        .track,
+        .live,
+        .release,
+        .leaver,
+        .carry,
+        .move
+      ) {
+      animation: var(--name) var(--ease, linear)
+        calc((var(--to) - var(--from)) * 40ms) calc(0.5s + var(--from) * 40ms)
+        both var(--run, running);
+    }
   }
 }
 
-/* Follows the scroll. Each chapter is taller than the screen and its stage
-   sticks, so the picture plays while the chapter scrolls past. */
+/* Each chapter is taller than the screen and its stage sticks. It stays put for
+   one more screen while the next chapter slides over it. --pace is the share of
+   its scroll that is left for the picture. */
 @media (prefers-reduced-motion: no-preference) and (min-height: 300px) and (max-height: 1500px) {
+  .chapter {
+    --own: 140svh;
+    height: calc(var(--own) + 100svh);
+    margin-bottom: -100svh;
+  }
+  .chapter:last-child {
+    height: var(--own);
+    margin-bottom: 0;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+  }
+
+  /* Follows the scroll, in browsers that can */
   @supports (animation-timeline: view()) {
     /* As the opening leaves, the name splits and the red block falls. */
     .hero {
@@ -369,13 +498,9 @@
         exit 0% exit 85%;
     }
 
-    /* A chapter stays put for one more screen while the next slides over it.
-       --pace is the share of its scroll that is left for the picture. */
     .chapter {
       --own: 230svh;
       --pace: 0.565;
-      height: calc(var(--own) + 100svh);
-      margin-bottom: -100svh;
       view-timeline: --chapter block;
     }
     @media (max-width: 47.5rem), (max-height: 500px) {
@@ -386,15 +511,6 @@
     }
     .chapter:last-child {
       --pace: 1;
-      height: var(--own);
-      margin-bottom: 0;
-    }
-    .stage {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      height: 100svh;
-      min-height: 0;
     }
 
     .chapter-steps b {
@@ -404,40 +520,17 @@
       animation-range: contain 0% contain calc(var(--pace) * 100%);
     }
 
-    .chapter .chapter-text {
-      animation: rise linear both;
-      animation-timeline: --chapter;
-      animation-range: entry 40% entry 100%;
-    }
-    .chapter .word > span {
-      animation: word-up cubic-bezier(0.2, 0.8, 0.3, 1) both;
-      animation-timeline: --chapter;
-      animation-range: entry calc(40% + var(--w) * 5%) entry
-        calc(72% + var(--w) * 5%);
-    }
-    .scene {
-      animation: scene-in cubic-bezier(0.2, 0.8, 0.3, 1) both;
-      animation-timeline: --chapter;
-      animation-range: entry 35% entry 100%;
-    }
     .chapter:not(:last-child) .stage > * {
       animation: sink linear both;
       animation-timeline: --chapter;
       animation-range: contain calc(var(--pace) * 100%) contain 100%;
     }
-    .chapter:not(:last-child) .stage > .scene {
-      animation:
-        scene-in cubic-bezier(0.2, 0.8, 0.3, 1) both,
-        sink linear both;
-      animation-timeline: --chapter, --chapter;
-      animation-range:
-        entry 35% entry 100%,
-        contain calc(var(--pace) * 100%) contain 100%;
-    }
-
     .chapter
       :is(
         .climb,
+        .coin,
+        .email,
+        .before,
         .onboard,
         .tick,
         .ready,
@@ -459,89 +552,6 @@
         calc(var(--to) * var(--pace) * 1%);
     }
 
-    /* The rest of the page */
-    main .section-title {
-      animation: widen linear both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 45%;
-    }
-    :is(.hackathon, .contact) h2 {
-      view-timeline: --title block;
-    }
-    :is(.hackathon, .contact) h2 .word > span {
-      animation: word-up cubic-bezier(0.2, 0.8, 0.3, 1) both;
-      animation-timeline: --title;
-      animation-range: cover calc(8% + var(--w) * 3%) cover
-        calc(24% + var(--w) * 3%);
-    }
-    .project-grid li {
-      --tilt: -7deg;
-      animation: deal cubic-bezier(0.2, 0.8, 0.3, 1) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-    .project-grid li:nth-child(3n + 2) {
-      --tilt: 5deg;
-      animation-range: entry 0% entry 95%;
-    }
-    .project-grid li:nth-child(3n) {
-      --tilt: 9deg;
-      animation-range: entry 0% cover 35%;
-    }
-    .pipeline {
-      view-timeline: --pipeline block;
-    }
-    .pipeline-track i {
-      transform-origin: left;
-      animation: grow linear both;
-      animation-timeline: --pipeline;
-      animation-range: cover 20% cover 65%;
-    }
-    .pipeline-work {
-      animation: ship linear both;
-      animation-timeline: --pipeline;
-      animation-range: cover 20% cover 65%;
-    }
-    .pipeline-stop:nth-child(4)::before {
-      animation: land linear both;
-      animation-timeline: --pipeline;
-      animation-range: cover 60% cover 75%;
-    }
-    .role {
-      view-timeline: --role block;
-    }
-    .role .word > span {
-      animation: word-up cubic-bezier(0.2, 0.8, 0.3, 1) both;
-      animation-timeline: --role;
-      animation-range: entry calc(25% + var(--w) * 5%) entry
-        calc(55% + var(--w) * 5%);
-    }
-    .role-highlights li {
-      animation: slide-in cubic-bezier(0.2, 0.8, 0.3, 1) both;
-      animation-timeline: --role;
-      animation-range: entry calc(25% + var(--n) * 8%) entry
-        calc(60% + var(--n) * 8%);
-    }
-    .role-track i {
-      transform-origin: left;
-      animation: grow linear both;
-      animation-timeline: --role;
-      animation-range: entry 50% entry 98%;
-    }
-    @media (max-width: 47.5rem) {
-      .project-grid li {
-        animation: none;
-      }
-    }
-    .skill-rows ul {
-      --side: -60vw;
-      animation: from-side cubic-bezier(0.2, 0.8, 0.3, 1) both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
-    .skill-rows ul:nth-child(2) {
-      --side: 60vw;
-    }
     @media (hover: hover) and (min-width: 64rem) {
       .skill-rows ul {
         flex-wrap: nowrap;
@@ -549,38 +559,10 @@
         white-space: nowrap;
         animation: drift-left linear both;
         animation-timeline: view();
-        animation-range: normal;
       }
       .skill-rows ul:nth-child(2) {
         animation-name: drift-right;
       }
-    }
-    /* Nothing to hover with, so the project pictures move as they scroll by */
-    @media (hover: none) {
-      .glyph,
-      .glyph i {
-        animation: play ease-in-out both;
-        animation-timeline: view();
-        animation-range: cover 30% cover 75%;
-      }
-      @media (max-width: 47.5rem) {
-        .glyph,
-        .glyph i {
-          animation-timeline: view(inline);
-          animation-range: cover 0% cover 50%;
-        }
-      }
-    }
-    .pile i {
-      animation: fall ease-in both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-    .pile i:nth-child(2n) {
-      animation-range: entry 10% entry 80%;
-    }
-    .pile i:nth-child(5) {
-      animation-range: entry 20% entry 98%;
     }
   }
 }
@@ -642,7 +624,8 @@
 }
 @keyframes slide-in {
   from {
-    transform: translateX(5rem);
+    transform: translateX(8rem);
+    opacity: 0;
   }
 }
 @keyframes from-side {
@@ -664,9 +647,20 @@
     transform: translateY(0) scale(1.15, 0.85);
   }
 }
-@keyframes rise {
+@keyframes rise-in {
   from {
-    transform: translateY(90px);
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+@keyframes cue {
+  0%,
+  15% {
+    transform: none;
+  }
+  70%,
+  100% {
+    transform: translateY(calc(var(--drop) + 110%));
   }
 }
 @keyframes play {
@@ -726,17 +720,40 @@
 }
 @keyframes onboard {
   0% {
-    transform: translate(20px, -170px);
+    transform: translate(19px, -209px);
   }
   25% {
-    transform: translate(20px, -112px);
+    transform: translate(19px, -145px);
   }
   50% {
-    transform: translate(20px, -54px);
+    transform: translate(19px, -81px);
   }
   75%,
   100% {
     transform: none;
+  }
+}
+@keyframes spin-in {
+  from {
+    transform: scaleX(0) translateY(-30px);
+  }
+  40% {
+    transform: scaleX(-1) translateY(-30px);
+  }
+  70% {
+    transform: scaleX(0.1);
+  }
+}
+@keyframes file-away {
+  0% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--dy)) scale(0.55);
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0);
   }
 }
 @keyframes shrink {

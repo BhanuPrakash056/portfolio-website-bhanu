@@ -74,6 +74,26 @@ const University = () => (
     <Box x={10} y={310} w={116} h={80} />
     <Box x={125} y={240} w={116} h={150} />
     <Box x={240} y={170} w={116} h={220} />
+    <Label x={183} y={276} size={23} anchor="middle" fill="#fff">
+      Ethereum
+    </Label>
+    <Label x={298} y={206} size={23} anchor="middle" fill="#fff">
+      Reva Coin
+    </Label>
+    <g className="coin">
+      <circle cx={298} cy={268} r={40} fill={SUN} />
+      <circle
+        cx={298}
+        cy={268}
+        r={30}
+        fill="none"
+        stroke={INK}
+        strokeWidth={4}
+      />
+      <Label x={298} y={283} size={42} weight={800} anchor="middle">
+        R
+      </Label>
+    </g>
     <Box x={355} y={100} w={135} h={290} fill={BLUE} />
     <Label x={28} y={372} size={34} fill="#fff">
       REVA University
@@ -88,44 +108,73 @@ const University = () => (
   </Picture>
 );
 
+/** The emails HR had to go through before: where each one starts */
+const EMAILS = [
+  { x: 352, y: 96, turn: -14 },
+  { x: 424, y: 128, turn: 11 },
+  { x: 366, y: 190, turn: 7 },
+  { x: 432, y: 226, turn: -9 },
+  { x: 376, y: 284, turn: -18 },
+];
+
 const Onboarding = () => (
   <>
     <Picture>
-      <Box x={16} y={20} w={290} h={366} fill="#fff" />
-      <Box x={40} y={44} w={76} />
-      <circle cx={78} cy={74} r={13} fill="#fff" />
-      <path d="M54 120a24 24 0 0 1 48 0z" fill="#fff" />
-      <Label x={132} y={80} size={27}>
-        New joiner
+      <Box x={16} y={20} w={310} h={366} fill="#fff" />
+      <Box x={16} y={20} w={310} h={64} />
+      <Label x={38} y={61} size={27} fill="#fff">
+        Onboarding portal
       </Label>
-      <Label x={132} y={108} size={24} weight={500}>
-        Day one
-      </Label>
-      {["Documents", "Email", "Access"].map((step, i) => {
-        const y = 172 + i * 58;
+      {["Uploaded", "Checked by HR", "Approved"].map((step, i) => {
+        const y = 128 + i * 64;
         return (
           <g key={step}>
-            <Box x={40} y={y} w={40} fill={FOG} />
+            <Box x={40} y={y} w={44} fill={FOG} />
             <g className={`tick tick-${i + 1}`}>
-              <Box x={40} y={y} w={40} fill={GREEN} />
+              <Box x={40} y={y} w={44} fill={GREEN} />
               <path
-                d={`M49 ${y + 20}l9 9 15-19`}
+                d={`M50 ${y + 22}l10 10 16-21`}
                 fill="none"
                 stroke="#fff"
                 strokeWidth={6}
               />
             </g>
-            <Label x={98} y={y + 29} size={26}>
+            <Label x={104} y={y + 32} size={27}>
               {step}
             </Label>
           </g>
         );
       })}
-      <Box x={16} y={338} w={290} h={48} fill={RED} className="ready" />
-      <Label x={161} y={371} size={27} anchor="middle" className="ready-label">
+      <Box x={16} y={332} w={310} h={54} fill={RED} className="ready" />
+      <Label x={171} y={368} size={28} anchor="middle" className="ready-label">
         Ready
       </Label>
-      <Box x={16} y={338} w={48} fill={RED} className="onboard" />
+      <Box x={16} y={332} w={54} fill={RED} className="onboard" />
+      <Label x={352} y={61} size={30} className="before">
+        Emails
+      </Label>
+      {EMAILS.map(({ x, y, turn }, i) => (
+        <g
+          key={turn}
+          className="email"
+          style={
+            {
+              "--i": i,
+              "--dx": `${32 - x}px`,
+              "--dy": `${130 - y}px`,
+            } as CSSProperties
+          }
+        >
+          <g transform={`rotate(${turn} ${x + 30} ${y + 21})`}>
+            <path
+              d={`M${x} ${y}h60v42h-60zl30 24 30-24`}
+              fill="#fff"
+              stroke={INK}
+              strokeWidth={4}
+            />
+          </g>
+        </g>
+      ))}
     </Picture>
     <p className="head-count">
       <b />

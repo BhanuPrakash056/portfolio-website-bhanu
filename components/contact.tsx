@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
 import Words from "@/components/words";
 import {
@@ -28,11 +29,9 @@ const Contact = () => (
       </Button>
     </div>
     <div className="pile" aria-hidden="true">
-      <i />
-      <i />
-      <i />
-      <i />
-      <i />
+      {[0, 1, 2, 3, 4].map((n) => (
+        <i key={n} style={{ "--n": n } as CSSProperties} />
+      ))}
     </div>
   </section>
 );

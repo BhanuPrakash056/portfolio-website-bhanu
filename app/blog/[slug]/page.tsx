@@ -68,18 +68,18 @@ export default async function PostPage({ params }: PostPageProps) {
   const topDepth = Math.min(...toc.map((item) => item.depth));
 
   return (
-    <div className="mx-auto max-w-[33rem] xl:grid xl:max-w-6xl xl:grid-cols-[minmax(0,1fr)_33rem_minmax(0,1fr)] xl:gap-x-12">
+    <div className="mx-auto max-w-[38rem] xl:grid xl:max-w-[75rem] xl:grid-cols-[minmax(0,1fr)_38rem_minmax(0,1fr)] xl:gap-x-12">
       <header className="xl:col-start-2">
         <Link
           href="/blog/"
-          className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground"
         >
           All posts
         </Link>
-        <h1 className="mt-6 text-3xl font-bold leading-tight tracking-tight text-foreground text-balance break-words sm:text-4xl">
+        <h1 className="blog-title mt-5 text-balance break-words">
           {post.data.title}
         </h1>
-        <p className="mt-4 text-sm text-muted-foreground">
+        <p className="mt-4 text-base text-muted-foreground">
           <time dateTime={post.data.date.toISOString().slice(0, 10)}>
             {formatDate(post.data.date)}
           </time>
@@ -91,7 +91,7 @@ export default async function PostPage({ params }: PostPageProps) {
       {toc.length >= MIN_HEADINGS_FOR_TOC && (
         <nav
           aria-labelledby="toc-title"
-          className="mt-10 text-sm xl:col-start-3 xl:row-start-2 xl:sticky xl:top-28 xl:max-h-[calc(100vh-9rem)] xl:self-start xl:overflow-y-auto xl:p-1"
+          className="mt-10 text-base xl:col-start-3 xl:row-start-2 xl:sticky xl:top-28 xl:max-h-[calc(100vh-9rem)] xl:self-start xl:overflow-y-auto xl:p-1"
         >
           <h2 id="toc-title" className="font-semibold text-foreground">
             On this page

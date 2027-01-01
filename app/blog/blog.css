@@ -5,20 +5,17 @@ html:has(.blog-shell) {
   scroll-behavior: auto;
 }
 
-.blog-shell :focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-.blog-shell main:focus-visible {
-  outline: none;
+.blog-title {
+  font-size: clamp(2.625rem, 6vw, 4rem);
+  font-stretch: 84%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
 .post-body {
-  color: color-mix(in oklab, var(--foreground) 88%, transparent);
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: 1.25rem;
+  line-height: 1.65;
   overflow-wrap: break-word;
 }
 
@@ -36,17 +33,18 @@ html:has(.blog-shell) {
 
 .post-body > :is(h1, h2):not(.sr-only) {
   margin-top: 3rem;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
+  font-stretch: 92%;
 }
 
 .post-body > h3 {
   margin-top: 2.25rem;
-  font-size: 1.25rem;
+  font-size: 1.4375rem;
 }
 
 .post-body > :is(h4, h5, h6) {
   margin-top: 2rem;
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
 }
 
 .post-body > :is(h1, h2, h3, h4, h5, h6) + * {
@@ -181,7 +179,7 @@ html:has(.blog-shell) {
 
 /* Code */
 .post-body :is(code, kbd, samp) {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 .post-body :not(pre) > :is(code, kbd, samp) {
@@ -205,12 +203,20 @@ html:has(.blog-shell) {
   tab-size: 2;
 }
 
-/* Both site themes have a dark background, so both use the dark code colours. */
 .post-body pre.shiki {
+  background: var(--shiki-light-bg);
+  color: var(--shiki-light);
+}
+
+.post-body pre.shiki span {
+  color: var(--shiki-light);
+}
+
+.dark .post-body pre.shiki {
   background: var(--shiki-dark-bg);
   color: var(--shiki-dark);
 }
 
-.post-body pre.shiki span {
+.dark .post-body pre.shiki span {
   color: var(--shiki-dark);
 }

@@ -1,0 +1,481 @@
+/* The home page. The three line colours carry meaning, so they only appear on
+   web, cloud and AI work. Panels keep white text in both themes. */
+
+[data-line="web"] {
+  --line: var(--line-web);
+}
+[data-line="cloud"] {
+  --line: var(--line-cloud);
+}
+[data-line="ai"] {
+  --line: var(--line-ai);
+}
+
+.swatch {
+  display: block;
+  width: 2.125rem;
+  height: 0.75rem;
+  background: var(--line);
+}
+
+.section {
+  padding-top: clamp(4.5rem, 9vw, 7.5rem);
+}
+.section h2,
+.contact h2 {
+  font-size: clamp(2.125rem, 4.4vw, 3.25rem);
+  font-stretch: 88%;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+.section h3,
+.project h4 {
+  font-size: 1.4375rem;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+}
+
+/* Hero */
+.hero {
+  overflow: hidden;
+  padding-top: clamp(3rem, 7vw, 5.5rem);
+}
+.hero h1 {
+  font-size: clamp(3rem, 14vw, 3.75rem);
+  font-stretch: 80%;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 0.88;
+}
+@media (min-width: 30rem) {
+  .hero h1 {
+    font-size: clamp(3.75rem, 11.2vw, 9.25rem);
+  }
+}
+.hero-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
+  margin-top: 1.875rem;
+}
+.hero-intro p {
+  flex: 1 1 18rem;
+  max-width: 29em;
+  font-size: clamp(1.25rem, 2vw, 1.5625rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* Route map */
+.map {
+  margin-top: clamp(3.5rem, 6vw, 4.5rem);
+}
+.map li a {
+  display: block;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+.map li a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.map li :is(strong, a span) {
+  display: block;
+  font-weight: 650;
+}
+.map li a span {
+  margin-top: 0.1875rem;
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.map-wide {
+  position: relative;
+  height: 24.0625rem;
+}
+.map-drawing {
+  position: absolute;
+  overflow: visible;
+  max-width: none;
+}
+.map-wide li {
+  position: absolute;
+  width: 10.3125rem;
+  margin-left: clamp(1.25rem, 4vw, 2.5rem);
+}
+.map-tall {
+  display: none;
+  padding-top: 1.875rem;
+}
+.map-tall a {
+  flex: 1;
+  min-height: 2.75rem;
+  padding-bottom: 1.25rem;
+}
+.map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem 2rem;
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+}
+.map-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+@media (max-width: 72.4375rem) {
+  .map-wide {
+    display: none;
+  }
+  .map-tall {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map-drawing {
+    animation: draw-route 1.6s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+}
+@keyframes draw-route {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 -60% 0 0);
+  }
+}
+
+/* Vertical route, beside the roles and on small screens */
+.route-row {
+  display: flex;
+  gap: clamp(0.875rem, 2.5vw, 2rem);
+}
+.track {
+  position: relative;
+  flex: 0 0 3.5rem;
+}
+.track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+}
+.track-web {
+  left: 8px;
+  background: var(--line-web);
+}
+.track-cloud {
+  left: 22px;
+  background: var(--line-cloud);
+}
+.route-row:first-child .track i {
+  top: -30px;
+}
+.route-row:last-child .track i {
+  bottom: calc(100% - 20px);
+}
+.track .track-ai {
+  left: 36px;
+  bottom: auto;
+  height: 44px;
+  background: var(--line-ai);
+}
+.track b {
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 38px;
+  height: 20px;
+  border: 4px solid var(--foreground);
+  border-radius: 11px;
+  background: var(--stop);
+}
+.track[data-ai] b {
+  width: 52px;
+}
+
+/* Projects */
+.section .line-name {
+  margin: 4rem 0 1.25rem;
+  font-size: 1.25rem;
+}
+.section h2 + .line-name {
+  margin-top: 2.25rem;
+}
+.stops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 3rem;
+}
+.stops .wide {
+  grid-column: span 2;
+}
+.project {
+  position: relative;
+  padding: 2.375rem 1.5rem 0 0;
+}
+.project::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0 auto;
+  height: 12px;
+  background: var(--line);
+}
+.project::after,
+.feature li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border: 4px solid var(--foreground);
+  border-radius: 50%;
+  background: var(--stop);
+}
+.project p {
+  max-width: 34em;
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.project .project-tech {
+  margin-top: 0.625rem;
+  color: var(--foreground);
+  font-size: 1rem;
+}
+.project-link a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+.feature {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.25rem 3rem;
+  margin-right: 2rem;
+  padding: clamp(1.5rem, 3.4vw, 2.75rem);
+  background: var(--panel-ai);
+  color: #ffffff;
+}
+.feature > div {
+  flex: 1.3 1 17rem;
+}
+.feature h4 {
+  font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+  font-stretch: 88%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.feature p {
+  margin-top: 1rem;
+  line-height: 1.55;
+}
+.feature ol {
+  flex: 1 1 15rem;
+}
+.feature li {
+  position: relative;
+  padding: 0 0 1.875rem 2.625rem;
+}
+.feature li:last-child {
+  padding-bottom: 0;
+}
+.feature li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  bottom: -12px;
+  width: 12px;
+  background: #f5bd2b;
+}
+.feature li::after {
+  border-color: #22092f;
+  background: #ffffff;
+}
+.feature li :is(strong, span) {
+  display: block;
+  line-height: 1.2;
+}
+.feature li strong {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.feature li span {
+  margin-top: 0.125rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+@media (max-width: 53.6875rem) {
+  .stops {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stops .wide {
+    grid-column: auto;
+  }
+  .feature {
+    margin-right: 0;
+  }
+}
+
+/* Experience */
+.roles {
+  margin-top: 4.25rem;
+}
+.role {
+  scroll-margin-top: 2.5rem;
+}
+.role-body {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.625rem 2.5rem;
+  min-width: 0;
+  padding-bottom: 3.25rem;
+}
+.role-heading {
+  flex: 1 1 15rem;
+}
+.role-heading h3 {
+  margin-bottom: 0.25rem;
+}
+.role-heading p,
+.role-detail {
+  color: var(--muted-foreground);
+}
+.role-detail {
+  flex: 2 1 28rem;
+  min-width: 0;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.role-detail ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.role-detail li + li,
+.role-detail details ul {
+  margin-top: 0.5rem;
+}
+.role-detail summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.role-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Skills */
+#skills {
+  padding-top: 3.5rem;
+}
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.75rem 2.5rem;
+  margin-top: 2.5rem;
+}
+.skills > div {
+  flex: 1 1 16rem;
+}
+.skills .swatch {
+  width: 4.5rem;
+  margin-bottom: 1rem;
+}
+.skills dl > div {
+  margin-top: 1rem;
+}
+.skills dt {
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+.skills dd {
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+
+/* About */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.75rem 4.5rem;
+}
+.about-story {
+  flex: 1.6 1 min(26rem, 100%);
+}
+.about-story p {
+  max-width: 32em;
+  margin-top: 1.125rem;
+  font-size: 1.3125rem;
+  text-wrap: pretty;
+}
+.about-story h2 + p {
+  margin-top: 1.75rem;
+}
+.certifications {
+  flex: 1 1 16rem;
+  padding-top: 0.625rem;
+}
+.certifications ul {
+  margin-top: 1.25rem;
+}
+.certifications li {
+  padding-block: 0.875rem;
+  border-top: 2px solid var(--border);
+  line-height: 1.4;
+}
+.certifications :is(strong, span) {
+  display: block;
+  font-weight: 650;
+}
+.certifications span {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+/* Contact */
+.contact {
+  margin-top: clamp(5rem, 10vw, 8.5rem);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  background: var(--panel-end);
+  color: #ffffff;
+}
+.contact p {
+  max-width: 30em;
+  margin-top: 1.25rem;
+  font-size: 1.3125rem;
+}
+.contact .contact-email {
+  max-width: none;
+  margin-block: 2rem 2.25rem;
+  font-size: clamp(1.875rem, 6vw, 4.75rem);
+  font-stretch: 84%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.contact-email a {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.14em;
+}
+.contact .button-solid {
+  background: #ffffff;
+  color: #0b2f23;
+}

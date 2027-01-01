@@ -1,16 +1,17 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anek_Latin, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import ErrorBoundary from "@/components/error-boundary";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const geist = Geist({
+const anek = Anek_Latin({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-geist",
+  variable: "--font-anek",
+  axes: ["wdth"],
 });
 const geistMono = Geist_Mono({
   subsets: ["latin"],
@@ -119,7 +120,16 @@ export default function RootLayout({
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=5"
         />
-        <meta name="theme-color" content="#3b82f6" />
+        <meta
+          name="theme-color"
+          content="#f3f6f5"
+          media="(prefers-color-scheme: light)"
+        />
+        <meta
+          name="theme-color"
+          content="#0e1613"
+          media="(prefers-color-scheme: dark)"
+        />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="BP Portfolio" />
@@ -180,12 +190,12 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geist.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground`}
+        className={`${anek.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >

@@ -8,7 +8,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
     <div className="blog-shell flex min-h-screen flex-col bg-background">
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-background focus:px-4 focus:py-2"
+        className="skip-link"
       >
         Skip to content
       </a>
@@ -16,7 +16,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
       <main
         id="content"
         tabIndex={-1}
-        className="w-full flex-1 px-4 pb-24 pt-28 outline-none sm:px-6 md:pt-36"
+        className="w-full flex-1 px-5 pb-24 pt-14 outline-none md:pt-24"
       >
         {children}
       </main>

@@ -1,42 +1,25 @@
 # Portfolio Website - Bhanu Prakash R
 
-A modern, responsive portfolio website built with Next.js, showcasing professional experience, skills, and projects with smooth animations and an elegant dark theme design.
+The portfolio and blog of Bhanu Prakash R, a static Next.js site.
 
-## 🚀 Live Demo
+Live at [bhanuprakash.co.in](https://bhanuprakash.co.in).
 
-- **GitHub Pages**: [https://bhanuprakash056.github.io/portfolio-website-bhanu/](https://bhanuprakash056.github.io/portfolio-website-bhanu/)
+## Design
 
-## ✨ Features
+The home page is drawn as a metro map. Three coloured lines stand for three kinds of work: web platforms (green), cloud and delivery (yellow), and AI and agents (purple). The same colours mark the career route, the projects and the skills.
 
-- **Modern Design**: Clean, professional dark theme with gradient accents
-- **Smooth Animations**: Framer Motion powered transitions and interactions
-- **Responsive Layout**: Fully responsive design optimized for all devices
-- **Performance Optimized**: Static site generation for lightning-fast load times
-- **Interactive Components**:
-  - Dynamic typing effect for role titles
-  - Animated loading screen
-  - Floating particle effects
-  - Smooth scroll navigation
-  - Hover effects and micro-interactions
-- **Sections**:
-  - Hero with animated introduction
-  - About with certifications
-  - Professional experience timeline
-  - Skills categorization
-  - Contact form
-  - Footer with social links
+- **Content:** edit `lib/resume.ts` to change roles, projects, skills, certifications and links. A new role also needs a position in `STOPS` in `components/route-map.tsx`.
+- **Colours and shared styles:** `app/globals.css`, for both the light and dark themes.
+- **Home page styles:** `app/home.css`.
+- **Font:** Anek Latin, loaded in `app/layout.tsx`.
 
-## 🛠️ Tech Stack
+## Tech stack
 
-- **Framework**: [Next.js 16](https://nextjs.org/) with App Router
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **UI Components**: [Radix UI](https://www.radix-ui.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Analytics**: [Vercel Analytics](https://vercel.com/analytics)
-- **Package Manager**: [pnpm](https://pnpm.io/)
-- **Deployment**: GitHub Pages / Vercel
+- [Next.js 16](https://nextjs.org/) with the App Router and static export
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Fumadocs](https://fumadocs.dev/) for the blog content
+- [pnpm](https://pnpm.io/)
 
 ## 📦 Installation
 
@@ -92,25 +75,28 @@ The project is configured for automatic deployment to GitHub Pages via GitHub Ac
 portfolio-website-bhanu/
 ├── app/
 │   ├── blog/                 # Blog list, post page, styles and RSS feed
-│   ├── globals.css          # Global styles and Tailwind imports
+│   ├── globals.css           # Colours and shared styles
+│   ├── home.css              # Home page styles
 │   ├── layout.tsx            # Root layout with metadata
 │   ├── page.tsx              # Main page component
 │   └── sitemap.ts            # SEO sitemap
 ├── components/
 │   ├── about.tsx             # About section
-│   ├── contact.tsx           # Contact form section
+│   ├── contact.tsx           # Contact section
 │   ├── error-boundary.tsx    # Error boundary wrapper
 │   ├── experience.tsx        # Experience timeline
 │   ├── footer.tsx            # Footer with links
-│   ├── hero.tsx              # Hero section with animations
-│   ├── loading-screen.tsx    # Initial loading animation
-│   ├── navigation.tsx        # Fixed navigation bar
-│   ├── skills.tsx            # Skills grid
+│   ├── hero.tsx              # Hero section with the route map
+│   ├── navigation.tsx        # Header and menu
+│   ├── projects.tsx          # Projects, grouped by line
+│   ├── route-map.tsx         # Career drawn as a metro map
+│   ├── skills.tsx            # Skills, grouped by line
 │   └── ui/                   # Reusable UI components
 ├── content/
 │   └── blog/                 # Blog posts (.mdx)
 ├── lib/
 │   ├── blog.ts               # Loads posts and filters drafts
+│   ├── resume.ts             # Roles, projects, skills and links
 │   ├── performance.ts        # Performance utilities
 │   └── utils.ts              # Helper functions
 ├── public/
@@ -151,40 +137,7 @@ portfolio-website-bhanu/
 
 ## 🎨 Customization
 
-### Update Personal Information
-
-1. **Hero Section** - `components/hero.tsx`
-   - Name, roles, description
-   - Social media links
-   - Resume link
-
-2. **Experience** - `components/experience.tsx`
-   - Add/edit job positions
-   - Update dates and descriptions
-
-3. **Skills** - `components/skills.tsx`
-   - Modify skill categories
-   - Add/remove technologies
-
-4. **About** - `components/about.tsx`
-   - Update bio and certifications
-
-5. **Contact** - `components/contact.tsx`
-   - Change contact information
-   - Integrate form backend (EmailJS, Formspree, etc.)
-
-### Colors & Theme
-
-Edit `app/globals.css` to customize the color scheme:
-
-```css
-:root {
-  --background: oklch(0.08 0 0);
-  --foreground: oklch(0.95 0 0);
-  --primary: oklch(0.5 0.15 262);
-  /* ... */
-}
-```
+Roles, projects, skills, certifications and links are all in `lib/resume.ts`. The introduction is in `components/hero.tsx` and the About text is in `components/about.tsx`. Colours for both themes are at the top of `app/globals.css`.
 
 ### Metadata & SEO
 
@@ -225,9 +178,7 @@ This project is open source and available under the [MIT License](LICENSE).
 ## 🙏 Acknowledgments
 
 - Built with [Next.js](https://nextjs.org/)
-- UI components from [Radix UI](https://www.radix-ui.com/)
 - Icons from [Lucide](https://lucide.dev/)
-- Animations powered by [Framer Motion](https://www.framer.com/motion/)
 
 ---
 

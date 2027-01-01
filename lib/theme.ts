@@ -7,5 +7,5 @@ export type Theme = "light" | "dark";
 /** The colour around the page in phone browsers. Matches --background. */
 export const THEME_COLOR: Record<Theme, string> = {
   light: "#ffffff",
-  dark: "#0e1022",
+  dark: "#0d1512",
 };

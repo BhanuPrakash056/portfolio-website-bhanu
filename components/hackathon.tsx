@@ -3,7 +3,7 @@ import Words from "@/components/words";
 import { HACKATHON } from "@/lib/resume";
 
 const Hackathon = () => (
-  <section id="hackathon" className="section hackathon" data-tone="blue">
+  <section id="hackathon" className="section hackathon" data-tone="green">
     <p className="chapter-when">{HACKATHON.label}</p>
     <h2>
       <Words>{HACKATHON.title}</Words>

@@ -1,7 +1,7 @@
 /* The home page. Motion on the chapters is in story.css. */
 
 /* Loading screen: the red block climbs the steps until the page is ready, then
-   the steps drop away. Same blue as the opening, so a fast page just opens. */
+   the steps drop away. Same green as the opening, so a fast page just opens. */
 .loading {
   display: none;
 }
@@ -305,7 +305,7 @@ main .section-title {
   position: absolute;
   inset: calc(var(--stop) * 0.4) 0 auto;
   height: calc(var(--stop) * 0.2);
-  background: #4a5aea;
+  background: color-mix(in srgb, currentColor 30%, transparent);
 }
 .pipeline-track i {
   height: 100%;
@@ -362,7 +362,7 @@ main .section-title {
 .project-card[data-tone] {
   color: var(--ink);
 }
-.project-card:is([data-tone="blue"], [data-tone="green"], [data-tone="ink"]) {
+.project-card:is([data-tone="green"], [data-tone="ink"]) {
   color: #ffffff;
 }
 .project-card h3 {
@@ -418,7 +418,7 @@ main .section-title {
 }
 [data-glyph="four"] i:nth-child(3) {
   bottom: 0;
-  background: var(--blue);
+  background: var(--green);
 }
 [data-glyph="four"] i:nth-child(4) {
   right: 0;
@@ -428,7 +428,7 @@ main .section-title {
 [data-glyph="bars"] i {
   bottom: 0;
   width: 26px;
-  background: var(--paper);
+  background: var(--ink);
   transform-origin: bottom;
 }
 [data-glyph="bars"] i:nth-child(1) {
@@ -706,10 +706,10 @@ main .role-bar h3 {
   background: var(--red);
 }
 .skill-rows ul:nth-child(2) .dot {
-  background: var(--blue);
+  background: var(--green);
 }
 .skill-rows ul:nth-child(3) .dot {
-  background: var(--green);
+  background: var(--ink);
 }
 .certifications {
   display: grid;
@@ -774,7 +774,7 @@ main .role-bar h3 {
   background: var(--pink);
 }
 .pile i:nth-child(3) {
-  background: var(--green);
+  background: var(--mint);
 }
 .pile i:nth-child(4) {
   background: #ffffff;

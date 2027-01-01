@@ -9,7 +9,7 @@ export const CONTACT_FORM_URL =
 export const JOB_TITLE = "Senior Platform Engineer";
 export const EMPLOYER = "Elanco";
 
-export type Tone = "blue" | "sun" | "green" | "pink" | "ink" | "red" | "white";
+export type Tone = "green" | "sun" | "mint" | "pink" | "ink" | "red" | "white";
 
 export type SceneId =
   | "university"
@@ -41,14 +41,14 @@ export const CHAPTERS: Chapter[] = [
   {
     scene: "onboarding",
     tone: "pink",
-    when: "2022, intern at BETSOL",
-    title: "Then I got new people started.",
-    text: "HR checked every new joiner’s documents by hand, email by email. I built one portal where joiners upload and HR approves. Most of the work was in the back end.",
+    when: "2022, software intern at BETSOL",
+    title: "Then I built an onboarding platform.",
+    text: "New joiners’ documents were checked by hand, email by email. I designed and built the software that replaced that, mostly in the back end: the API, database and login.",
     tech: ["React", "Chakra UI", "Node.js", "Express", "Postgres", "AWS S3"],
   },
   {
     scene: "releases",
-    tone: "green",
+    tone: "mint",
     when: "2023, intern at Tiramisu",
     title: "Then I cut releases from hours to minutes.",
     text: "I automated the releases, and led the move of several apps from Vue\u00a02 to Vue\u00a03.",
@@ -100,7 +100,7 @@ export const PROJECTS: Project[] = [
     description:
       "Picks up a vulnerability alert, upgrades the package and runs the tests.",
     tech: ["AI agents", "GitHub"],
-    tone: "blue",
+    tone: "green",
     glyph: "steps",
   },
   {
@@ -115,7 +115,7 @@ export const PROJECTS: Project[] = [
     title: "Monitoring dashboard",
     description: "Live analytics over WebSockets and Redis.",
     tech: ["React", "Node.js", "Redis"],
-    tone: "green",
+    tone: "mint",
     glyph: "bars",
   },
   {
@@ -162,7 +162,7 @@ export const ROLES: Role[] = [
     title: JOB_TITLE,
     company: EMPLOYER,
     period: "Nov 2026 to now",
-    tone: "blue",
+    tone: "green",
     lead: "AI agents and shared tooling.",
     highlights: [
       "Build AI agents and shared tooling on the enterprise AI platform team.",
@@ -215,7 +215,7 @@ export const ROLES: Role[] = [
     title: "Software Engineer Intern",
     company: "Tiramisu New Media Solutions",
     period: "Jul to Oct 2023",
-    tone: "green",
+    tone: "mint",
     lead: "Releases cut from hours to minutes.",
     highlights: [
       "Led the migration of several apps from Vue 2 and Nuxt 2 to Vue 3 and Nuxt 3.",
@@ -229,9 +229,9 @@ export const ROLES: Role[] = [
     company: "BETSOL, internship",
     period: "Jun to Jul 2022",
     tone: "pink",
-    lead: "Onboarding, built from scratch.",
+    lead: "An onboarding platform, built from scratch.",
     highlights: [
-      "Built one portal where new joiners upload documents and HR approves them, instead of by email.",
+      "Designed and built a full-stack portal that took document checks out of email. New joiners upload, and HR approves.",
       "Focused on the back end, with Node.js, Express, PostgreSQL and sign-in with salted password hashing.",
       "Used React and Chakra UI for the front end, and AWS for storage and email notifications.",
     ],

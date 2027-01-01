@@ -9,7 +9,6 @@ import type { SceneId } from "@/lib/resume";
  */
 
 const INK = "var(--ink)";
-const BLUE = "var(--blue)";
 const RED = "var(--red)";
 const SUN = "var(--sun)";
 const GREEN = "var(--green)";
@@ -96,7 +95,7 @@ const University = () => (
         R
       </Label>
     </g>
-    <Box x={355} y={100} w={135} h={290} fill={BLUE} />
+    <Box x={355} y={100} w={135} h={290} fill={GREEN} />
     <Label x={28} y={372} size={34} fill={PAPER}>
       REVA University
     </Label>
@@ -125,9 +124,9 @@ const Onboarding = () => (
       <Box x={16} y={20} w={310} h={366} fill={PAPER} />
       <Box x={16} y={20} w={310} h={64} />
       <Label x={38} y={61} size={27} fill={PAPER}>
-        Onboarding portal
+        Onboarding platform
       </Label>
-      {["Uploaded", "Checked by HR", "Approved"].map((step, i) => {
+      {["Front end", "API", "Database"].map((step, i) => {
         const y = 128 + i * 64;
         return (
           <g key={step}>
@@ -156,7 +155,7 @@ const Onboarding = () => (
         fill="var(--night)"
         className="ready-label"
       >
-        Ready
+        Live
       </Label>
       <Box x={16} y={332} w={54} fill={RED} className="onboard" />
       <Label x={352} y={61} size={30} className="before">
@@ -185,35 +184,29 @@ const Onboarding = () => (
         </g>
       ))}
     </Picture>
-    <p className="head-count">
-      <b />
-      people ready
+    <p className="credit">
+      Built
+      <br />
+      by me
     </p>
   </>
 );
 
 const Releases = () => (
   <Picture height={310}>
-    <Label x={10} y={110} size={92} weight={800} fill={PAPER} className="hours">
+    <Label x={10} y={110} size={92} weight={800} fill={INK} className="hours">
       Hours
     </Label>
-    <Label
-      x={10}
-      y={110}
-      size={92}
-      weight={800}
-      fill={PAPER}
-      className="minutes"
-    >
+    <Label x={10} y={110} size={92} weight={800} fill={INK} className="minutes">
       Minutes
     </Label>
-    <Box x={10} y={226} w={480} h={18} fill={PAPER} opacity={0.25} />
-    <Box x={10} y={226} w={160} h={18} fill={PAPER} className="track" />
+    <Box x={10} y={226} w={480} h={18} fill={INK} opacity={0.25} />
+    <Box x={10} y={226} w={160} h={18} fill={INK} className="track" />
     <Work x={114} y={170} className="release" />
-    <Label x={10} y={286} size={26} fill={PAPER}>
+    <Label x={10} y={286} size={26} fill={INK}>
       Release
     </Label>
-    <Label x={170} y={286} size={26} anchor="end" fill={PAPER} className="live">
+    <Label x={170} y={286} size={26} anchor="end" fill={INK} className="live">
       Live
     </Label>
   </Picture>
@@ -276,7 +269,7 @@ const Migration = () => (
         x={301 + (i % 3) * 61}
         y={87 + Math.floor(i / 3) * 61}
         w={54}
-        fill={i === 8 ? RED : BLUE}
+        fill={i === 8 ? RED : GREEN}
         className="move"
         style={{ "--i": i } as CSSProperties}
       />

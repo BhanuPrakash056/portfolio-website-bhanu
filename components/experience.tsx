@@ -1,39 +1,75 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import type { CSSProperties } from "react";
 import { EDUCATION, ROLES } from "@/lib/resume";
 
+/** Months since year 0, so two dates can be subtracted. */
+const toMonths = ([year, month]: [number, number]) => year * 12 + month - 1;
+
+const today = new Date();
+const firstYear = Math.min(...ROLES.map((role) => role.from[0]));
+const start = toMonths([firstYear, 1]);
+const end = toMonths([today.getFullYear(), today.getMonth() + 1]) + 1;
+// A year that has only just begun has no room for its label.
+const years = Array.from(
+  { length: Math.ceil((end - start - 5) / 12) },
+  (_, i) => firstYear + i
+);
+const percent = (months: number) => `${(months / (end - start)) * 100}%`;
+
 const Experience = () => (
-  <section id="experience" className="section" data-tone="white">
+  <section id="experience" className="experience">
     <h2 className="section-title">Experience</h2>
-    <Accordion
-      type="single"
-      collapsible
-      defaultValue={ROLES[0].id}
-      className="roles"
-    >
-      {ROLES.map((role) => (
-        <AccordionItem key={role.id} value={role.id}>
-          <AccordionTrigger>
-            <span className="role">
-              <span className="role-title">{role.title}</span>
-              <span>{role.company}</span>
-              <span className="role-period">{role.period}</span>
-            </span>
-          </AccordionTrigger>
-          <AccordionContent>
-            <ul className="role-highlights">
-              {role.highlights.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+    <ol className="roles">
+      {ROLES.map((role, i) => {
+        const from = toMonths(role.from);
+        const to = role.to ? toMonths(role.to) + 1 : end;
+        return (
+          <li
+            key={role.id}
+            className="role"
+            data-tone={role.tone}
+            style={{ "--i": i } as CSSProperties}
+          >
+            <div className="role-bar">
+              <h3>{role.title}</h3>
+              <p>{role.period}</p>
+            </div>
+            <div className="role-body">
+              <div>
+                <p className="role-company">{role.company}</p>
+                <p className="role-lead">{role.lead}</p>
+              </div>
+              <ul className="role-highlights">
+                {role.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div className="role-time" aria-hidden="true">
+                <div className="role-track">
+                  <i
+                    style={
+                      {
+                        "--start": percent(from - start),
+                        "--length": percent(to - from),
+                      } as CSSProperties
+                    }
+                  />
+                </div>
+                <div className="role-years">
+                  {years.map((year, n) => (
+                    <span
+                      key={year}
+                      style={{ "--at": percent(n * 12) } as CSSProperties}
+                    >
+                      {year}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
     <div className="education">
       <h3>Education</h3>
       <p>

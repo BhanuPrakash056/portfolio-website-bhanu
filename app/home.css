@@ -7,7 +7,7 @@ main {
 main i {
   display: block;
 }
-main :is(h1, h2, h3, .role-title) {
+main :is(h1, h2, h3) {
   font-stretch: 112%;
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -340,52 +340,132 @@ main .section-title {
   }
 }
 
-/* Experience */
-.role {
-  display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.2fr) 13rem;
-  align-items: center;
-  gap: 0.375rem 1.75rem;
-  font-stretch: 100%;
-  font-weight: 400;
-  letter-spacing: normal;
-  line-height: 1.4;
+/* Experience. Each job is a full-width panel with its name on a bar at the
+   top. On screens tall enough to fit them, the panels stack and the bars stay. */
+.experience {
+  background: #ffffff;
 }
-main .role-title {
-  font-size: clamp(1.75rem, 3.2vw, 3rem);
-  font-stretch: 108%;
-  letter-spacing: -0.03em;
+.experience > .section-title {
+  margin-bottom: 0;
+  padding: clamp(5.5rem, 10vw, 10rem) var(--gutter) clamp(2.5rem, 5vw, 4.5rem);
+}
+.roles {
+  --bar: 3.75rem;
+}
+.role {
+  display: flex;
+  flex-direction: column;
+}
+.role-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--bar);
+  padding-inline: var(--gutter);
+  border-top: 2px solid currentColor;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+main .role-bar h3 {
+  font-size: clamp(1.0625rem, 2vw, 1.75rem);
+  letter-spacing: -0.025em;
   line-height: 1;
 }
-.role-period {
-  text-align: right;
+.role-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: clamp(1.25rem, 3svh, 2.5rem) clamp(2rem, 5vw, 5rem);
+  padding: clamp(1rem, 3svh, 2.5rem) var(--gutter) clamp(1.5rem, 4svh, 3rem);
+}
+.role-company {
+  margin-bottom: 1rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.role-lead {
+  max-width: 9em;
+  font-size: clamp(2.25rem, min(7vw, 10.5svh), 7rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  text-wrap: balance;
 }
 .role-highlights {
-  max-width: 44em;
-  padding-left: 1.375rem;
-  list-style: disc;
-  line-height: 1.5;
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.role-highlights li {
+  padding-block: 0.7em;
 }
 .role-highlights li + li {
-  margin-top: 0.5rem;
+  border-top: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.role-time {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.role-track {
+  height: 1.25rem;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.role-track i {
+  width: var(--length);
+  height: 100%;
+  margin-left: var(--start);
+  background: currentColor;
+}
+.role-years {
+  position: relative;
+  height: 1.5em;
+  margin-top: 0.375rem;
+}
+.role-years span {
+  position: absolute;
+  left: var(--at);
 }
 .education {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 1rem 1.75rem;
-  margin-top: 4.5rem;
+  gap: 1rem;
+  padding: clamp(4.5rem, 8vw, 8rem) var(--gutter) clamp(5.5rem, 10vw, 10rem);
 }
 .education h3 {
-  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
 }
 .education p {
-  font-size: 1.375rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-weight: 500;
 }
 .education b {
   display: block;
-  font-size: 1.75rem;
-  line-height: 1.2;
+  max-width: 14em;
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.25rem, 5.4vw, 6rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+@media (min-width: 47.5625rem) and (max-height: 790px) {
+  .roles {
+    --bar: 3rem;
+  }
+}
+@media (max-height: 720px), (min-width: 47.5625rem) and (max-height: 790px) {
+  .role-time {
+    display: none;
+  }
 }
 
 /* Skills */
@@ -489,17 +569,42 @@ main .role-title {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .role {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .role-period {
-    text-align: left;
-  }
 }
 @media (max-width: 47.5rem) {
+  .roles {
+    --bar: 2.75rem;
+  }
+  .role-bar {
+    font-size: 0.9375rem;
+  }
+  .role-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 1rem;
+    padding-block: 0.75rem 1.25rem;
+  }
+  .role-company {
+    margin-bottom: 0.5rem;
+    font-size: 1.0625rem;
+  }
+  .role-lead {
+    font-size: clamp(2rem, min(10vw, 6svh), 3.25rem);
+  }
+  .role-highlights {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .role-highlights li {
+    padding-block: 0.5em;
+  }
+  .role-track {
+    height: 0.875rem;
+  }
+  .role-years {
+    font-size: 0.875rem;
+  }
   .project-grid,
-  .certifications,
-  .education {
+  .certifications {
     grid-template-columns: minmax(0, 1fr);
   }
   .project-card {

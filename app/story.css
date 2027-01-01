@@ -120,6 +120,17 @@
   }
 }
 
+/* The jobs stack as you scroll. Panels get shorter by one bar each, so they all
+   end at the bottom of the screen and leave together. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 620px) {
+  .role {
+    --top: calc(var(--header) + var(--i) * var(--bar));
+    position: sticky;
+    top: var(--top);
+    min-height: calc(min(100svh, 56rem) - var(--top));
+  }
+}
+
 /* Follows the scroll. Each chapter is taller than the screen and its stage
    sticks, so the picture plays while the chapter scrolls past. */
 @media (prefers-reduced-motion: no-preference) and (min-height: 540px) and (max-height: 1500px) {
@@ -270,6 +281,15 @@
       animation: ship linear both;
       animation-timeline: --pipeline;
       animation-range: cover 20% cover 65%;
+    }
+    .role {
+      view-timeline: --role block;
+    }
+    .role-track i {
+      transform-origin: left;
+      animation: grow linear both;
+      animation-timeline: --role;
+      animation-range: entry 50% entry 98%;
     }
     .skill-rows ul {
       flex-wrap: nowrap;

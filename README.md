@@ -15,7 +15,7 @@ The home page tells a career as a scrolling story. Each chapter fills the screen
 - **Home page layout:** `app/home.css`.
 - **Font:** Anek Latin, loaded in `app/layout.tsx`.
 
-The buttons, badges, cards, accordion and phone menu are [shadcn/ui](https://ui.shadcn.com/) components in `components/ui`, restyled to match. Running `shadcn add` again on `button`, `badge` or `accordion` overwrites that styling.
+The buttons, badges, cards and phone menu are [shadcn/ui](https://ui.shadcn.com/) components in `components/ui`, restyled to match. Running `shadcn add` again on `button` or `badge` overwrites that styling.
 
 ## Tech stack
 

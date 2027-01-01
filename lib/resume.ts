@@ -146,16 +146,25 @@ export interface Role {
   title: string;
   company: string;
   period: string;
+  /** First and last month, for the time bar. Leave `to` out for the current job. */
+  from: [year: number, month: number];
+  to?: [year: number, month: number];
+  tone: Tone;
+  /** The one thing to remember about the job, set very large. */
+  lead: string;
   highlights: string[];
 }
 
-/** Newest first. The first one starts open. */
+/** Newest first. */
 export const ROLES: Role[] = [
   {
     id: "platform",
     title: JOB_TITLE,
     company: EMPLOYER,
     period: "Nov 2026 to now",
+    from: [2026, 11],
+    tone: "blue",
+    lead: "AI agents and shared tooling.",
     highlights: [
       "Build AI agents and shared tooling on the enterprise AI platform team.",
       "Co-created the repository behind an internal AI plugin marketplace, and the agentic workflow that keeps it updated.",
@@ -167,6 +176,10 @@ export const ROLES: Role[] = [
     title: "Senior Software Engineer I",
     company: "Elanco",
     period: "Apr to Oct 2026",
+    from: [2026, 4],
+    to: [2026, 10],
+    tone: "red",
+    lead: "Zero errors on moving day.",
     highlights: [
       "Promoted directly from Software Engineer I, skipping the intermediate level.",
       "Delivered the re-enrollment module that replaced a legacy system, with zero errors in the final migration.",
@@ -180,6 +193,10 @@ export const ROLES: Role[] = [
     title: "Software Engineer I",
     company: "Elanco",
     period: "Oct 2024 to Apr 2026",
+    from: [2024, 10],
+    to: [2026, 4],
+    tone: "sun",
+    lead: "From one business vertical to four.",
     highlights: [
       "Helped expand an enrollment platform from one business vertical to four within a year.",
       "Built its business-led enrollment flow from scratch.",
@@ -191,6 +208,10 @@ export const ROLES: Role[] = [
     title: "Trainee Engineer",
     company: "Elanco",
     period: "Oct 2023 to Oct 2024",
+    from: [2023, 10],
+    to: [2024, 10],
+    tone: "ink",
+    lead: "A four-person project, delivered alone.",
     highlights: [
       "Delivered an internal metrics dashboard end to end as sole developer, after a four-person project was reduced to one.",
       "Built a new internal developer portal, including its UI and UX, in a three-person team.",
@@ -201,6 +222,10 @@ export const ROLES: Role[] = [
     title: "Software Engineer Intern",
     company: "Tiramisu New Media Solutions",
     period: "Jul to Oct 2023",
+    from: [2023, 7],
+    to: [2023, 10],
+    tone: "green",
+    lead: "Releases cut from hours to minutes.",
     highlights: [
       "Led the migration of several apps from Vue 2 and Nuxt 2 to Vue 3 and Nuxt 3.",
       "Set up GitHub Actions pipelines that cut deployments from hours to minutes.",
@@ -212,6 +237,10 @@ export const ROLES: Role[] = [
     title: "Software Engineer Trainee",
     company: "BETSOL",
     period: "Jun to Jul 2022",
+    from: [2022, 6],
+    to: [2022, 7],
+    tone: "pink",
+    lead: "Onboarding, built from scratch.",
     highlights: [
       "Built an employee onboarding portal from scratch with React, Node.js and PostgreSQL.",
       "Connected AWS for email notifications, document storage and serverless jobs.",

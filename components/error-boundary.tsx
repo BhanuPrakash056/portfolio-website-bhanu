@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Button } from "@/components/ui/button";
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -61,7 +62,7 @@ const DefaultErrorFallback: React.FC<{
   error?: Error;
   resetError: () => void;
 }> = ({ error, resetError }) => (
-  <div className="shell flex min-h-screen flex-col items-start justify-center gap-6">
+  <div className="flex px-[var(--gutter)] min-h-screen flex-col items-start justify-center gap-6">
     <h1 className="text-4xl font-bold">This page didn’t load</h1>
     <p className="max-w-prose text-muted-foreground">
       Something broke while showing it. Try again, or go back to the home page.
@@ -70,12 +71,12 @@ const DefaultErrorFallback: React.FC<{
       <pre className="max-w-full overflow-auto text-sm">{error.stack}</pre>
     )}
     <div className="buttons">
-      <button type="button" onClick={resetError} className="button button-solid">
+      <Button size="lg" onClick={resetError}>
         Try again
-      </button>
-      <a href="/" className="button">
-        Go to the home page
-      </a>
+      </Button>
+      <Button asChild size="lg" variant="outline">
+        <a href="/">Go to the home page</a>
+      </Button>
     </div>
   </div>
 );

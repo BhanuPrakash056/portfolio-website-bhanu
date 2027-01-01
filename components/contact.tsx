@@ -1,24 +1,35 @@
-import { CONTACT_FORM_URL, EMAIL, LINKEDIN_URL } from "@/lib/resume";
+import { Button } from "@/components/ui/button";
+import {
+  CONTACT_FORM_URL,
+  EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+} from "@/lib/resume";
 
 const Contact = () => (
-  <section id="contact" className="contact">
-    <div className="shell">
-      <h2>Contact</h2>
-      <p>
-        Have a project or a role in mind? Email me, or use the short form if
-        that’s easier.
-      </p>
-      <p className="contact-email">
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-      </p>
-      <div className="buttons">
-        <a className="button button-solid" href={CONTACT_FORM_URL}>
-          Open the contact form
-        </a>
-        <a className="button" href={LINKEDIN_URL}>
-          LinkedIn
-        </a>
-      </div>
+  <section id="contact" className="contact" data-tone="blue">
+    <h2>What is your team stuck on?</h2>
+    <p>Email me, or answer four short questions in the form. I read both.</p>
+    <a className="contact-email" href={`mailto:${EMAIL}`}>
+      {EMAIL}
+    </a>
+    <div className="buttons">
+      <Button asChild size="lg" variant="inverse">
+        <a href={CONTACT_FORM_URL}>Open the form</a>
+      </Button>
+      <Button asChild size="lg" variant="outline">
+        <a href={LINKEDIN_URL}>LinkedIn</a>
+      </Button>
+      <Button asChild size="lg" variant="outline">
+        <a href={GITHUB_URL}>GitHub</a>
+      </Button>
+    </div>
+    <div className="pile" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <i />
+      <i />
     </div>
   </section>
 );

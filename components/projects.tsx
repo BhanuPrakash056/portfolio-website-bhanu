@@ -1,68 +1,58 @@
-import { PROJECTS, type Line, type Project } from "@/lib/resume";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { type GlyphId, PROJECTS } from "@/lib/resume";
 
-const WORKFLOW = [
-  { name: "Linear ticket", detail: "The work, written up" },
-  {
-    name: "Copilot agent skills",
-    detail: "Custom skills for the Copilot CLI",
-  },
-  { name: "Pull request", detail: "Ready to deploy" },
-];
-
-const Feature = () => (
-  <article className="feature wide">
-    <div>
-      <h4>Zero-touch ticket to pull request</h4>
-      <p>
-        A hackathon-winning workflow that takes a Linear ticket to a deployable
-        pull request. I came up with the central idea, led the architecture and
-        presented it at a company town hall.
-      </p>
-    </div>
-    <ol aria-label="Steps in the workflow">
-      {WORKFLOW.map((step) => (
-        <li key={step.name}>
-          <strong>{step.name}</strong>
-          <span>{step.detail}</span>
-        </li>
-      ))}
-    </ol>
-  </article>
-);
-
-const ProjectStop = ({ project, line }: { project: Project; line: Line }) => (
-  <article
-    className={project.wide ? "project wide" : "project"}
-    data-line={line}
-  >
-    <h4>{project.title}</h4>
-    <p>{project.description}</p>
-    <p className="project-tech">{project.tech}</p>
-    {project.link && (
-      <p className="project-link">
-        <a href={project.link.href}>{project.link.label}</a>
-      </p>
-    )}
-  </article>
-);
-
-const stops = (line: Line) =>
-  PROJECTS[line].map((project) => (
-    <ProjectStop key={project.title} project={project} line={line} />
-  ));
+/** How many pieces each picture has. They are placed in app/home.css. */
+const GLYPH_PIECES: Record<GlyphId, string[]> = {
+  steps: ["", "", ""],
+  four: ["", "", "", ""],
+  bars: ["", "", "", "", ""],
+  loop: [""],
+  gate: ["", "", ""],
+  flip: ["2", "3"],
+};
 
 const Projects = () => (
-  <section id="projects" className="section shell">
-    <h2>Projects</h2>
-    <h3 className="line-name">AI and agents</h3>
-    <div className="stops">
-      <Feature />
-      {stops("ai")}
-    </div>
-    <h3 className="line-name">Web platforms</h3>
-    <div className="stops">{stops("web")}</div>
-    <h3 className="line-name">Cloud and delivery</h3>
-    <div className="stops">{stops("cloud")}</div>
+  <section id="projects" className="section">
+    <h2 className="section-title">Projects</h2>
+    <ul className="project-grid">
+      {PROJECTS.map((project) => (
+        <li key={project.title}>
+          <Card className="project-card" data-tone={project.tone}>
+            <div
+              className="glyph"
+              data-glyph={project.glyph}
+              aria-hidden="true"
+            >
+              {GLYPH_PIECES[project.glyph].map((text, i) => (
+                <i key={i}>{text}</i>
+              ))}
+            </div>
+            <div>
+              <CardHeader className="gap-3 p-0">
+                <CardTitle>
+                  <h3>{project.title}</h3>
+                </CardTitle>
+                <CardDescription>{project.description}</CardDescription>
+              </CardHeader>
+              <CardContent className="badges p-0">
+                {project.tech.map((name) => (
+                  <Badge key={name} variant="outline">
+                    {name}
+                  </Badge>
+                ))}
+              </CardContent>
+            </div>
+          </Card>
+        </li>
+      ))}
+    </ul>
   </section>
 );
 

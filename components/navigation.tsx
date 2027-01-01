@@ -1,74 +1,82 @@
 "use client";
 
 import { useRef } from "react";
-import { Moon, Sun } from "lucide-react";
 import Link from "next/link";
-import { useTheme } from "next-themes";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { AUTHOR } from "@/lib/site";
 
 const NAV_ITEMS = [
+  { label: "Story", href: "/#story" },
   { label: "Projects", href: "/#projects" },
   { label: "Experience", href: "/#experience" },
   { label: "Skills", href: "/#skills" },
-  { label: "About", href: "/#about" },
   { label: "Blog", href: "/blog/" },
-  { label: "Contact", href: "/#contact" },
 ];
-
-const ThemeButton = () => {
-  const { resolvedTheme, setTheme } = useTheme();
-  // CSS picks the icon, so the server and the browser render the same HTML.
-  return (
-    <button
-      type="button"
-      className="theme-button"
-      aria-label="Switch between light and dark theme"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-    >
-      <Sun aria-hidden="true" size={20} className="hidden dark:block" />
-      <Moon aria-hidden="true" size={20} className="dark:hidden" />
-    </button>
-  );
-};
+const CONTACT = { label: "Contact", href: "/#contact" };
 
 const Navigation = () => {
-  const menuRef = useRef<HTMLDetailsElement>(null);
+  const sectionRef = useRef("");
 
-  const closeMenu = () => menuRef.current?.removeAttribute("open");
-
-  const links = NAV_ITEMS.map((item) => (
-    <li key={item.href}>
-      <Link href={item.href} onClick={closeMenu}>
-        {item.label}
-      </Link>
-    </li>
-  ));
+  // The page can't scroll while the menu is open, so go to the chosen section
+  // once it has closed.
+  const scrollToSection = (event: Event) => {
+    const section = document.getElementById(sectionRef.current);
+    sectionRef.current = "";
+    if (!section) return;
+    event.preventDefault();
+    section.scrollIntoView();
+  };
 
   return (
-    <header className="site-header shell">
+    <header className="site-header">
       <Link href="/" className="site-name">
+        <i aria-hidden="true" />
         {AUTHOR}
       </Link>
-      <div className="site-controls">
-        <nav aria-label="Main" className="nav-wide">
-          <ul>{links}</ul>
-        </nav>
-        <ThemeButton />
-        <details
-          ref={menuRef}
-          className="nav-menu"
-          onKeyDown={(event) => {
-            if (event.key !== "Escape") return;
-            closeMenu();
-            menuRef.current?.querySelector("summary")?.focus();
-          }}
+      <nav aria-label="Main" className="nav-wide">
+        {NAV_ITEMS.map(({ label, href }) => (
+          <Link key={href} href={href}>
+            {label}
+          </Link>
+        ))}
+        <Button asChild className="header-button">
+          <Link href={CONTACT.href}>{CONTACT.label}</Link>
+        </Button>
+      </nav>
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button className="header-button nav-trigger">Menu</Button>
+        </SheetTrigger>
+        <SheetContent
+          side="top"
+          className="nav-sheet"
+          aria-describedby={undefined}
+          onCloseAutoFocus={scrollToSection}
         >
-          <summary>Menu</summary>
-          <nav aria-label="Main">
-            <ul>{links}</ul>
+          <SheetTitle className="sr-only">Menu</SheetTitle>
+          <nav aria-label="Menu">
+            {[...NAV_ITEMS, CONTACT].map(({ label, href }) => (
+              <SheetClose key={href} asChild>
+                <Link
+                  href={href}
+                  onClick={() => {
+                    sectionRef.current = href.split("#")[1] ?? "";
+                  }}
+                >
+                  {label}
+                </Link>
+              </SheetClose>
+            ))}
           </nav>
-        </details>
-      </div>
+        </SheetContent>
+      </Sheet>
     </header>
   );
 };

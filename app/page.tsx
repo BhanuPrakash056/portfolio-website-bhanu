@@ -1,12 +1,14 @@
-import About from "@/components/about";
 import Contact from "@/components/contact";
 import Experience from "@/components/experience";
 import Footer from "@/components/footer";
+import Hackathon from "@/components/hackathon";
 import Hero from "@/components/hero";
 import Navigation from "@/components/navigation";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
+import Story from "@/components/story";
 import "./home.css";
+import "./story.css";
 
 export default function Home() {
   return (
@@ -17,10 +19,11 @@ export default function Home() {
       <Navigation />
       <main id="content" tabIndex={-1}>
         <Hero />
+        <Story />
         <Projects />
+        <Hackathon />
         <Experience />
         <Skills />
-        <About />
         <Contact />
       </main>
       <Footer />

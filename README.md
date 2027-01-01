@@ -6,12 +6,16 @@ Live at [bhanuprakash.co.in](https://bhanuprakash.co.in).
 
 ## Design
 
-The home page is drawn as a metro map. Three coloured lines stand for three kinds of work: web platforms (green), cloud and delivery (yellow), and AI and agents (purple). The same colours mark the career route, the projects and the skills.
+The home page tells a career as a scrolling story. Each chapter fills the screen with one colour and has one picture. The red block in every picture is one piece of work: it starts stuck and ends done.
 
-- **Content:** edit `lib/resume.ts` to change roles, projects, skills, certifications and links. A new role also needs a position in `STOPS` in `components/route-map.tsx`.
-- **Colours and shared styles:** `app/globals.css`, for both the light and dark themes.
-- **Home page styles:** `app/home.css`.
+- **Words:** edit `lib/resume.ts` to change chapters, projects, roles, skills, certifications and links.
+- **Pictures:** `components/story-scenes.tsx`. A new chapter needs a picture with the same id as its `scene`.
+- **Motion:** `app/story.css`. It is plain CSS that follows the scroll. Visitors who ask for reduced motion, and browsers without scroll-driven animation, see the finished pictures.
+- **Colours:** the palette and the shadcn theme are at the top of `app/globals.css`. Give a section a colour with `data-tone`.
+- **Home page layout:** `app/home.css`.
 - **Font:** Anek Latin, loaded in `app/layout.tsx`.
+
+The buttons, badges, cards, accordion and phone menu are [shadcn/ui](https://ui.shadcn.com/) components in `components/ui`, restyled to match. Running `shadcn add` again on `button`, `badge` or `accordion` overwrites that styling.
 
 ## Tech stack
 
@@ -77,26 +81,28 @@ portfolio-website-bhanu/
 │   ├── blog/                 # Blog list, post page, styles and RSS feed
 │   ├── globals.css           # Colours and shared styles
 │   ├── home.css              # Home page styles
+│   ├── story.css             # Chapter layout and motion
 │   ├── layout.tsx            # Root layout with metadata
 │   ├── page.tsx              # Main page component
 │   └── sitemap.ts            # SEO sitemap
 ├── components/
-│   ├── about.tsx             # About section
 │   ├── contact.tsx           # Contact section
 │   ├── error-boundary.tsx    # Error boundary wrapper
-│   ├── experience.tsx        # Experience timeline
-│   ├── footer.tsx            # Footer with links
-│   ├── hero.tsx              # Hero section with the route map
-│   ├── navigation.tsx        # Header and menu
-│   ├── projects.tsx          # Projects, grouped by line
-│   ├── route-map.tsx         # Career drawn as a metro map
-│   ├── skills.tsx            # Skills, grouped by line
-│   └── ui/                   # Reusable UI components
+│   ├── experience.tsx        # Roles and education
+│   ├── footer.tsx            # Footer
+│   ├── hackathon.tsx         # The hackathon project
+│   ├── hero.tsx              # Opening
+│   ├── navigation.tsx        # Header and phone menu
+│   ├── projects.tsx          # Project cards
+│   ├── skills.tsx            # Skills and certifications
+│   ├── story.tsx             # The chapters
+│   ├── story-scenes.tsx      # One picture per chapter
+│   └── ui/                   # shadcn/ui components
 ├── content/
 │   └── blog/                 # Blog posts (.mdx)
 ├── lib/
 │   ├── blog.ts               # Loads posts and filters drafts
-│   ├── resume.ts             # Roles, projects, skills and links
+│   ├── resume.ts             # Story, projects, roles, skills and links
 │   ├── performance.ts        # Performance utilities
 │   └── utils.ts              # Helper functions
 ├── public/
@@ -137,7 +143,7 @@ portfolio-website-bhanu/
 
 ## 🎨 Customization
 
-Roles, projects, skills, certifications and links are all in `lib/resume.ts`. The introduction is in `components/hero.tsx` and the About text is in `components/about.tsx`. Colours for both themes are at the top of `app/globals.css`.
+The chapters, projects, roles, skills, certifications and links are all in `lib/resume.ts`. The opening line is in `components/hero.tsx`.
 
 ### Metadata & SEO
 
@@ -173,7 +179,7 @@ This project is open source and available under the [MIT License](LICENSE).
 
 - GitHub: [@BhanuPrakash056](https://github.com/BhanuPrakash056)
 - LinkedIn: [bhanuprakash-r](https://linkedin.com/in/bhanuprakash-r)
-- Email: bp71712@gmail.com
+- Email: bhanuprakashr129@gmail.com
 
 ## 🙏 Acknowledgments
 

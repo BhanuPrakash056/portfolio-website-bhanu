@@ -1,26 +1,30 @@
-import { LINES, SKILLS, type Line } from "@/lib/resume";
-
-const ORDER: Line[] = ["ai", "web", "cloud"];
+import { Fragment } from "react";
+import { CERTIFICATIONS, SKILL_ROWS } from "@/lib/resume";
 
 const Skills = () => (
-  <section id="skills" className="section shell">
-    <h2>Skills</h2>
-    <div className="skills">
-      {ORDER.map((id) => (
-        <div key={id}>
-          <span aria-hidden="true" className="swatch" data-line={id} />
-          <h3>{LINES.find((line) => line.id === id)?.name}</h3>
-          <dl>
-            {SKILLS[id].map((group) => (
-              <div key={group.name}>
-                <dt>{group.name}</dt>
-                <dd>{group.items}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+  <section id="skills" className="section skills" data-tone="sun">
+    <h2 className="section-title">Skills</h2>
+    <div className="skill-rows">
+      {SKILL_ROWS.map((row) => (
+        <ul key={row[0]}>
+          {row.map((skill, i) => (
+            <Fragment key={skill}>
+              {i > 0 && <li className="dot" aria-hidden="true" />}
+              <li>{skill}</li>
+            </Fragment>
+          ))}
+        </ul>
       ))}
     </div>
+    <h3 className="sr-only">Certifications</h3>
+    <ul className="certifications">
+      {CERTIFICATIONS.map(({ short, name }) => (
+        <li key={short}>
+          <b>{short}</b>
+          {name}
+        </li>
+      ))}
+    </ul>
   </section>
 );
 

@@ -1,12 +1,12 @@
 {
   "name": "Bhanu Prakash R Portfolio",
   "short_name": "BP Portfolio",
-  "description": "Full Stack Software Engineer — React, Next.js, TypeScript, Node.js, AWS, DevOps.",
+  "description": "Senior Platform Engineer. React, Next.js, TypeScript, Node.js, AWS, DevOps.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#00664a",
-  "background_color": "#f3f6f5",
+  "theme_color": "#2335d8",
+  "background_color": "#ffffff",
   "lang": "en",
   "scope": "/",
   "icons": [

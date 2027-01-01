@@ -1,39 +1,45 @@
-import { Track } from "@/components/route-map";
-import { ROLES } from "@/lib/resume";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { EDUCATION, ROLES } from "@/lib/resume";
 
 const Experience = () => (
-  <section id="experience" className="section shell">
-    <h2>Experience</h2>
-    <div className="roles">
+  <section id="experience" className="section" data-tone="white">
+    <h2 className="section-title">Experience</h2>
+    <Accordion
+      type="single"
+      collapsible
+      defaultValue={ROLES[0].id}
+      className="roles"
+    >
       {ROLES.map((role) => (
-        <article key={role.id} id={role.id} className="role route-row">
-          <Track ai={role.ai} />
-          <div className="role-body">
-            <div className="role-heading">
-              <h3>{role.title}</h3>
-              <p>{role.company}</p>
-              <p>{role.period}</p>
-            </div>
-            <div className="role-detail">
-              <ul>
-                {role.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <details>
-                <summary>
-                  More<span className="sr-only"> about {role.title}</span>
-                </summary>
-                <ul>
-                  {role.more.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </details>
-            </div>
-          </div>
-        </article>
+        <AccordionItem key={role.id} value={role.id}>
+          <AccordionTrigger>
+            <span className="role">
+              <span className="role-title">{role.title}</span>
+              <span>{role.company}</span>
+              <span className="role-period">{role.period}</span>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent>
+            <ul className="role-highlights">
+              {role.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </AccordionContent>
+        </AccordionItem>
       ))}
+    </Accordion>
+    <div className="education">
+      <h3>Education</h3>
+      <p>
+        <b>{EDUCATION.degree}</b>
+        {EDUCATION.school}
+      </p>
     </div>
   </section>
 );

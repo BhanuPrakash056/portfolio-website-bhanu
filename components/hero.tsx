@@ -1,30 +1,33 @@
-import RouteMap from "@/components/route-map";
-import { AUTHOR } from "@/lib/site";
-import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/resume";
+import { Button } from "@/components/ui/button";
+import { EMAIL, EMPLOYER, JOB_TITLE } from "@/lib/resume";
 
 const Hero = () => (
   <section className="hero">
-    <div className="shell">
-      <h1>{AUTHOR}</h1>
-      <div className="hero-intro">
-        <p>
-          Full-stack software engineer in Bengaluru. I’m on the platform team at
-          Elanco, building AI agents and shared tools for other engineers.
-        </p>
-        <div className="buttons">
-          <a className="button button-solid" href={`mailto:${EMAIL}`}>
-            Email me
-          </a>
-          <a className="button" href={GITHUB_URL}>
-            GitHub
-          </a>
-          <a className="button" href={LINKEDIN_URL}>
-            LinkedIn
-          </a>
-        </div>
+    <h1>
+      <span className="hey">Hey, I’m</span>{" "}
+      <span className="line">
+        <span>Bhanu</span>
+      </span>{" "}
+      <span className="line">
+        <span>
+          Prakash R<i className="full-stop" aria-hidden="true" />
+        </span>
+      </span>
+    </h1>
+    <div className="hero-intro">
+      <p>
+        I’m a {JOB_TITLE} at {EMPLOYER}. Want to know how I got here? Keep
+        scrolling.
+      </p>
+      <div className="buttons">
+        <Button asChild size="lg" variant="inverse">
+          <a href="#story">Start the story</a>
+        </Button>
+        <Button asChild size="lg" variant="outline">
+          <a href={`mailto:${EMAIL}`}>Email me</a>
+        </Button>
       </div>
     </div>
-    <RouteMap />
   </section>
 );
 

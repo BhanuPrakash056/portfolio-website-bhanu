@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import ThemeSwitch from "@/components/theme-switch";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -45,10 +46,11 @@ const Navigation = () => {
             {label}
           </Link>
         ))}
-        <Button asChild className="header-button">
-          <Link href={CONTACT.href}>{CONTACT.label}</Link>
-        </Button>
       </nav>
+      <ThemeSwitch />
+      <Button asChild className="header-button header-contact">
+        <Link href={CONTACT.href}>{CONTACT.label}</Link>
+      </Button>
       <Sheet>
         <SheetTrigger asChild>
           <Button className="header-button nav-trigger">Menu</Button>

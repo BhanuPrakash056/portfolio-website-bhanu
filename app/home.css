@@ -14,7 +14,7 @@
   color: #ffffff;
 }
 [data-loading="on"] .loading {
-  background: var(--blue);
+  background: var(--deep);
 }
 [data-loading="off"] .loading {
   pointer-events: none;
@@ -44,7 +44,7 @@
 .loading-steps i {
   flex: 1;
   height: calc(var(--n) * var(--step) * 0.7);
-  background: #ffffff;
+  background: var(--background);
   animation: loading-step 0.5s calc(0.2s + var(--n) * 0.07s)
     cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
 }
@@ -207,7 +207,7 @@ main .section-title {
   gap: 3.5rem;
   min-height: calc(100svh - var(--header));
   padding: clamp(3rem, 6vw, 6rem) var(--gutter) clamp(3rem, 5vw, 5.5rem);
-  background: var(--blue);
+  background: var(--deep);
   color: #ffffff;
 }
 @media (min-height: 1500px) {
@@ -360,7 +360,7 @@ main .section-title {
   box-shadow: none;
 }
 .project-card[data-tone] {
-  color: inherit;
+  color: var(--ink);
 }
 .project-card:is([data-tone="blue"], [data-tone="green"], [data-tone="ink"]) {
   color: #ffffff;
@@ -391,7 +391,7 @@ main .section-title {
 [data-glyph="steps"] i {
   width: 78px;
   height: 78px;
-  background: #ffffff;
+  background: var(--paper);
 }
 [data-glyph="steps"] i:nth-child(1) {
   background: var(--red);
@@ -423,12 +423,12 @@ main .section-title {
 [data-glyph="four"] i:nth-child(4) {
   right: 0;
   bottom: 0;
-  background: #ffffff;
+  background: var(--paper);
 }
 [data-glyph="bars"] i {
   bottom: 0;
   width: 26px;
-  background: #ffffff;
+  background: var(--paper);
   transform-origin: bottom;
 }
 [data-glyph="bars"] i:nth-child(1) {
@@ -465,7 +465,7 @@ main .section-title {
 [data-glyph="gate"] i {
   width: 42px;
   height: 170px;
-  background: #ffffff;
+  background: var(--paper);
 }
 [data-glyph="gate"] i:nth-child(2) {
   left: 64px;
@@ -483,7 +483,7 @@ main .section-title {
   height: 120px;
   padding-top: 12px;
   background: var(--ink);
-  color: #ffffff;
+  color: var(--paper);
   font-size: 92px;
   font-weight: 800;
   line-height: 1;
@@ -491,7 +491,7 @@ main .section-title {
 [data-glyph="flip"] i:nth-child(2) {
   left: 66px;
   top: 50px;
-  background: #ffffff;
+  background: var(--paper);
   color: var(--ink);
 }
 
@@ -546,7 +546,7 @@ main .section-title {
 /* Experience. Each job is a full-width panel with its name on a bar at the
    top. On screens tall enough to fit them, the panels stack and the bars stay. */
 .experience {
-  background: #ffffff;
+  background: var(--background);
 }
 .experience > .section-title {
   margin-bottom: 0;

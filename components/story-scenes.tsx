@@ -4,7 +4,8 @@ import type { SceneId } from "@/lib/resume";
 /**
  * One picture per chapter. The red block is always one piece of work: it starts
  * a chapter stuck and ends it done. Each picture is drawn in its finished
- * state. The motion, from stuck to done, is in app/story.css.
+ * state. The motion, from stuck to done, is in app/story.css. INK and PAPER trade
+ * places on light grounds in the dark theme, so a label on INK has to be PAPER.
  */
 
 const INK = "var(--ink)";
@@ -13,6 +14,7 @@ const RED = "var(--red)";
 const SUN = "var(--sun)";
 const GREEN = "var(--green)";
 const FOG = "var(--fog)";
+const PAPER = "var(--paper)";
 
 interface BoxProps {
   x: number;
@@ -74,10 +76,10 @@ const University = () => (
     <Box x={10} y={310} w={116} h={80} />
     <Box x={125} y={240} w={116} h={150} />
     <Box x={240} y={170} w={116} h={220} />
-    <Label x={183} y={276} size={23} anchor="middle" fill="#fff">
+    <Label x={183} y={276} size={23} anchor="middle" fill={PAPER}>
       Ethereum
     </Label>
-    <Label x={298} y={206} size={23} anchor="middle" fill="#fff">
+    <Label x={298} y={206} size={23} anchor="middle" fill={PAPER}>
       Reva Coin
     </Label>
     <g className="coin">
@@ -95,13 +97,13 @@ const University = () => (
       </Label>
     </g>
     <Box x={355} y={100} w={135} h={290} fill={BLUE} />
-    <Label x={28} y={372} size={34} fill="#fff">
+    <Label x={28} y={372} size={34} fill={PAPER}>
       REVA University
     </Label>
-    <Label x={422} y={150} size={26} anchor="middle" fill="#fff">
+    <Label x={422} y={150} size={26} anchor="middle" fill={PAPER}>
       First
     </Label>
-    <Label x={422} y={180} size={26} anchor="middle" fill="#fff">
+    <Label x={422} y={180} size={26} anchor="middle" fill={PAPER}>
       internship
     </Label>
     <Work x={394} y={44} className="climb" />
@@ -120,9 +122,9 @@ const EMAILS = [
 const Onboarding = () => (
   <>
     <Picture>
-      <Box x={16} y={20} w={310} h={366} fill="#fff" />
+      <Box x={16} y={20} w={310} h={366} fill={PAPER} />
       <Box x={16} y={20} w={310} h={64} />
-      <Label x={38} y={61} size={27} fill="#fff">
+      <Label x={38} y={61} size={27} fill={PAPER}>
         Onboarding portal
       </Label>
       {["Uploaded", "Checked by HR", "Approved"].map((step, i) => {
@@ -135,7 +137,7 @@ const Onboarding = () => (
               <path
                 d={`M50 ${y + 22}l10 10 16-21`}
                 fill="none"
-                stroke="#fff"
+                stroke={PAPER}
                 strokeWidth={6}
               />
             </g>
@@ -146,7 +148,14 @@ const Onboarding = () => (
         );
       })}
       <Box x={16} y={332} w={310} h={54} fill={RED} className="ready" />
-      <Label x={171} y={368} size={28} anchor="middle" className="ready-label">
+      <Label
+        x={171}
+        y={368}
+        size={28}
+        anchor="middle"
+        fill="var(--night)"
+        className="ready-label"
+      >
         Ready
       </Label>
       <Box x={16} y={332} w={54} fill={RED} className="onboard" />
@@ -168,7 +177,7 @@ const Onboarding = () => (
           <g transform={`rotate(${turn} ${x + 30} ${y + 21})`}>
             <path
               d={`M${x} ${y}h60v42h-60zl30 24 30-24`}
-              fill="#fff"
+              fill={PAPER}
               stroke={INK}
               strokeWidth={4}
             />
@@ -185,7 +194,7 @@ const Onboarding = () => (
 
 const Releases = () => (
   <Picture height={310}>
-    <Label x={10} y={110} size={92} weight={800} fill="#fff" className="hours">
+    <Label x={10} y={110} size={92} weight={800} fill={PAPER} className="hours">
       Hours
     </Label>
     <Label
@@ -193,18 +202,18 @@ const Releases = () => (
       y={110}
       size={92}
       weight={800}
-      fill="#fff"
+      fill={PAPER}
       className="minutes"
     >
       Minutes
     </Label>
-    <Box x={10} y={226} w={480} h={18} fill="#fff" opacity={0.25} />
-    <Box x={10} y={226} w={160} h={18} fill="#fff" className="track" />
+    <Box x={10} y={226} w={480} h={18} fill={PAPER} opacity={0.25} />
+    <Box x={10} y={226} w={160} h={18} fill={PAPER} className="track" />
     <Work x={114} y={170} className="release" />
-    <Label x={10} y={286} size={26} fill="#fff">
+    <Label x={10} y={286} size={26} fill={PAPER}>
       Release
     </Label>
-    <Label x={170} y={286} size={26} anchor="end" fill="#fff" className="live">
+    <Label x={170} y={286} size={26} anchor="end" fill={PAPER} className="live">
       Live
     </Label>
   </Picture>
@@ -230,7 +239,7 @@ const Team = () => (
       </g>
     ))}
     <Box x={366} y={262} w={126} />
-    <Label x={429} y={374} size={26} anchor="middle" fill="#fff">
+    <Label x={429} y={374} size={26} anchor="middle" fill={PAPER}>
       Shipped
     </Label>
     <Label x={8} y={334} size={30}>
@@ -286,15 +295,15 @@ const Agents = () => (
     </g>
     <Box x={45} y={214} w={410} h={14} fill={SUN} />
     {[0, 205, 410].map((x) => (
-      <Box key={x} x={x} y={176} w={90} fill="#fff" />
+      <Box key={x} x={x} y={176} w={90} fill={PAPER} />
     ))}
-    <Label x={0} y={308} size={28} fill="#fff">
+    <Label x={0} y={308} size={28} fill={PAPER}>
       Alert
     </Label>
-    <Label x={250} y={308} size={28} anchor="middle" fill="#fff">
+    <Label x={250} y={308} size={28} anchor="middle" fill={PAPER}>
       Upgrade
     </Label>
-    <Label x={500} y={308} size={28} anchor="end" fill="#fff">
+    <Label x={500} y={308} size={28} anchor="end" fill={PAPER}>
       Tests passed
     </Label>
     <Work x={427} y={193} className="agent agent-1" />

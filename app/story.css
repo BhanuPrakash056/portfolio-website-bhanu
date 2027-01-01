@@ -399,11 +399,6 @@
     animation: slide-in 0.7s calc(0.25s + var(--n) * 0.12s)
       cubic-bezier(0.2, 1.1, 0.3, 1) backwards var(--run, running);
   }
-  .role-track i {
-    transform-origin: left;
-    animation: grow 0.9s 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) backwards
-      var(--run, running);
-  }
   .skill-rows ul {
     --side: -60vw;
     animation: from-side 1s cubic-bezier(0.2, 1, 0.3, 1) backwards

@@ -149,9 +149,6 @@ export interface Role {
   title: string;
   company: string;
   period: string;
-  /** First and last month, for the time bar. Leave `to` out for the current job. */
-  from: [year: number, month: number];
-  to?: [year: number, month: number];
   tone: Tone;
   /** The one thing to remember about the job, set very large. */
   lead: string;
@@ -165,7 +162,6 @@ export const ROLES: Role[] = [
     title: JOB_TITLE,
     company: EMPLOYER,
     period: "Nov 2026 to now",
-    from: [2026, 11],
     tone: "blue",
     lead: "AI agents and shared tooling.",
     highlights: [
@@ -179,8 +175,6 @@ export const ROLES: Role[] = [
     title: "Senior Software Engineer I",
     company: "Elanco",
     period: "Apr to Oct 2026",
-    from: [2026, 4],
-    to: [2026, 10],
     tone: "red",
     lead: "Zero errors on moving day.",
     highlights: [
@@ -196,8 +190,6 @@ export const ROLES: Role[] = [
     title: "Software Engineer I",
     company: "Elanco",
     period: "Oct 2024 to Apr 2026",
-    from: [2024, 10],
-    to: [2026, 4],
     tone: "sun",
     lead: "From one business vertical to four.",
     highlights: [
@@ -211,8 +203,6 @@ export const ROLES: Role[] = [
     title: "Trainee Engineer",
     company: "Elanco",
     period: "Oct 2023 to Oct 2024",
-    from: [2023, 10],
-    to: [2024, 10],
     tone: "ink",
     lead: "A four-person project, delivered alone.",
     highlights: [
@@ -225,8 +215,6 @@ export const ROLES: Role[] = [
     title: "Software Engineer Intern",
     company: "Tiramisu New Media Solutions",
     period: "Jul to Oct 2023",
-    from: [2023, 7],
-    to: [2023, 10],
     tone: "green",
     lead: "Releases cut from hours to minutes.",
     highlights: [
@@ -240,8 +228,6 @@ export const ROLES: Role[] = [
     title: "Software Engineer Trainee",
     company: "BETSOL, internship",
     period: "Jun to Jul 2022",
-    from: [2022, 6],
-    to: [2022, 7],
     tone: "pink",
     lead: "Onboarding, built from scratch.",
     highlights: [

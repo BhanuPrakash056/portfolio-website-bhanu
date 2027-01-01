@@ -32,7 +32,7 @@ const SCRIPT = `(() => {
 const LoadingScreen = () => (
   <>
     <div className="loading" role="status">
-      <p>Getting my story ready</p>
+      <p>Deploying Bhanu to your screen</p>
       <div className="loading-steps" aria-hidden="true">
         <i />
         <i />

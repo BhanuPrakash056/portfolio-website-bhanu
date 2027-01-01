@@ -3,6 +3,7 @@ import Experience from "@/components/experience";
 import Footer from "@/components/footer";
 import Hackathon from "@/components/hackathon";
 import Hero from "@/components/hero";
+import LoadingScreen from "@/components/loading-screen";
 import Motion from "@/components/motion";
 import Navigation from "@/components/navigation";
 import Projects from "@/components/projects";
@@ -14,6 +15,7 @@ import "./story.css";
 export default function Home() {
   return (
     <>
+      <LoadingScreen />
       <a href="#content" className="skip-link">
         Skip to content
       </a>

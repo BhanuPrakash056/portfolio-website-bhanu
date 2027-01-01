@@ -17,6 +17,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-geist-mono",
+  // Only code in blog posts uses it, so it must not hold up the first screen
+  preload: false,
 });
 
 const TITLE = `Bhanu Prakash R | ${JOB_TITLE} at ${EMPLOYER}`;
@@ -114,7 +116,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta
           name="viewport"

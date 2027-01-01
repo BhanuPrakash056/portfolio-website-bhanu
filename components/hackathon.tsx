@@ -1,10 +1,13 @@
 import { Badge } from "@/components/ui/badge";
+import Words from "@/components/words";
 import { HACKATHON } from "@/lib/resume";
 
 const Hackathon = () => (
   <section id="hackathon" className="section hackathon" data-tone="blue">
     <p className="chapter-when">{HACKATHON.label}</p>
-    <h2>{HACKATHON.title}</h2>
+    <h2>
+      <Words>{HACKATHON.title}</Words>
+    </h2>
     <p className="chapter-text">{HACKATHON.text}</p>
     <ul className="badges" aria-label="Built with">
       {HACKATHON.tech.map((name) => (

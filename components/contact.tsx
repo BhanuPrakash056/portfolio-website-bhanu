@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import Words from "@/components/words";
 import {
   CONTACT_FORM_URL,
   EMAIL,
@@ -8,7 +9,9 @@ import {
 
 const Contact = () => (
   <section id="contact" className="contact" data-tone="blue">
-    <h2>What is your team stuck on?</h2>
+    <h2>
+      <Words>What is your team stuck on?</Words>
+    </h2>
     <p>Email me, or answer four short questions in the form. I read both.</p>
     <a className="contact-email" href={`mailto:${EMAIL}`}>
       {EMAIL}

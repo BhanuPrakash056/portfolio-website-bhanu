@@ -98,7 +98,7 @@ const Onboarding = () => (
       <Label x={132} y={80} size={27}>
         New joiner
       </Label>
-      <Label x={132} y={108} size={21} weight={500}>
+      <Label x={132} y={108} size={24} weight={500}>
         Day one
       </Label>
       {["Documents", "Email", "Access"].map((step, i) => {

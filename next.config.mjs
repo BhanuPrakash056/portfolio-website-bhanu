@@ -1,12 +1,17 @@
 import bundleAnalyzer from '@next/bundle-analyzer';
+import { createMDX } from 'fumadocs-mdx/next';
 
 const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
 });
 
+const withMDX = createMDX();
+
 /** @type {import('next').NextConfig} */
 const config = {
   output: "export",
+  // Write blog/index.html instead of both blog.html and a blog/ folder
+  trailingSlash: true,
   reactStrictMode: true,
   typescript: {
     ignoreBuildErrors: false,
@@ -29,4 +34,4 @@ const config = {
   productionBrowserSourceMaps: false,
 };
 
-export default withBundleAnalyzer(config);
+export default withBundleAnalyzer(withMDX(config));

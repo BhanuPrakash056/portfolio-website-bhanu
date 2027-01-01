@@ -61,6 +61,32 @@ export default function Home() {
     }
   }, [loading]);
 
+  // Links from other pages, such as /#projects. The sections load lazily and
+  // change height as they do, so keep the target in place until they settle or
+  // the visitor takes over.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const main = mainRef.current;
+    if (loading || !id || !main) return;
+
+    const scrollToTarget = () =>
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    const observer = new ResizeObserver(scrollToTarget);
+    const userEvents = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const stop = () => {
+      observer.disconnect();
+      clearTimeout(timer);
+      userEvents.forEach((name) => window.removeEventListener(name, stop));
+    };
+    const timer = setTimeout(stop, 2000);
+
+    observer.observe(main);
+    userEvents.forEach((name) =>
+      window.addEventListener(name, stop, { passive: true })
+    );
+    return stop;
+  }, [loading]);
+
   return (
     <>
       {/* Scroll progress bar */}

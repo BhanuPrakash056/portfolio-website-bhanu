@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef, memo } from "react";
 import { animate } from "animejs";
 import { Menu, X, Moon, Sun } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 
@@ -21,7 +23,18 @@ function throttle<T extends (...args: any[]) => void>(
   };
 }
 
+const navItems = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Blog", href: "/blog/" },
+  { label: "Contact", href: "/#contact" },
+];
+
 const Navigation = () => {
+  const isHome = usePathname() === "/";
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { theme, setTheme } = useTheme();
@@ -34,9 +47,9 @@ const Navigation = () => {
     setMounted(true);
   }, []);
 
-  // Nav entrance
+  // Nav entrance, on the home page only
   useEffect(() => {
-    if (navRef.current) {
+    if (isHome && navRef.current) {
       animate(navRef.current, {
         translateY: { from: -100, to: 0 },
         opacity: { from: 0, to: 1 },
@@ -44,7 +57,7 @@ const Navigation = () => {
         ease: "outExpo",
       });
     }
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     const handleScroll = throttle(() => {
@@ -65,6 +78,7 @@ const Navigation = () => {
       menu.style.maxHeight = "0px";
       menu.style.opacity = "0";
       menu.style.overflow = "hidden";
+      menu.style.display = "none"; // keeps the closed links out of the tab order
       isFirstOpen.current = false;
       return;
     }
@@ -73,7 +87,7 @@ const Navigation = () => {
     if (isOpen) {
       menu.style.display = "block";
       animate(menu, {
-        maxHeight: { from: 0, to: 400 },
+        maxHeight: { from: 0, to: 480 },
         opacity: { from: 0, to: 1 },
         duration: 300,
         ease: "outQuad",
@@ -91,8 +105,6 @@ const Navigation = () => {
     }
   }, [isOpen]);
 
-  const navItems = ["Home", "About", "Experience", "Projects", "Skills", "Contact"];
-
   const scrollToSection = (id: string) => {
     if (id === "home") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -105,6 +117,21 @@ const Navigation = () => {
         window.scrollTo({ top: offsetPosition, behavior: "smooth" });
       }
     }
+  };
+
+  // On the home page, section links scroll. Everywhere else they are plain
+  // links to the home page, which scrolls to the section once it has loaded.
+  const handleNavClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    const opensNewTab =
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+    if (opensNewTab) return;
+    if (isHome && !href.startsWith("/blog")) {
+      event.preventDefault();
+      scrollToSection(href.split("#")[1] ?? "home");
+    }
     setIsOpen(false);
   };
 
@@ -116,26 +143,29 @@ const Navigation = () => {
           ? "bg-background/80 backdrop-blur-md border-b border-border"
           : "bg-transparent"
       }`}
-      style={{ opacity: 0 }}
+      style={isHome ? { opacity: 0 } : undefined}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-        <div
+        <Link
+          href="/"
+          aria-label="BP, home"
           className="text-xl font-bold text-foreground hover:text-primary transition-colors cursor-pointer tracking-tight"
-          onClick={() => scrollToSection("home")}
+          onClick={(event) => handleNavClick(event, "/")}
         >
           BP
-        </div>
+        </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex gap-8 items-center">
           {navItems.map((item) => (
-            <button
-              key={item}
-              onClick={() => scrollToSection(item.toLowerCase())}
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={(event) => handleNavClick(event, item.href)}
               className="text-foreground/70 hover:text-foreground hover:translate-x-0.5 transition-all"
             >
-              {item}
-            </button>
+              {item.label}
+            </Link>
           ))}
           {mounted && (
             <Button
@@ -159,6 +189,9 @@ const Navigation = () => {
           <button
             className="text-foreground hover:scale-110 transition-transform"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label="Menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -168,18 +201,20 @@ const Navigation = () => {
       {/* Mobile Menu */}
       <div
         ref={mobileMenuRef}
+        id="mobile-menu"
         className="md:hidden overflow-hidden"
         style={{ maxHeight: 0, opacity: 0 }}
       >
         <div className="bg-background/95 backdrop-blur-md border-b border-border px-4 py-4 space-y-4">
           {navItems.map((item) => (
-            <button
-              key={item}
-              onClick={() => scrollToSection(item.toLowerCase())}
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={(event) => handleNavClick(event, item.href)}
               className="block w-full text-left text-foreground/70 hover:text-foreground hover:translate-x-1 transition-all py-2"
             >
-              {item}
-            </button>
+              {item.label}
+            </Link>
           ))}
           {mounted && (
             <Button

@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import ErrorBoundary from "@/components/error-boundary";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://bhanuprakash-r.dev"),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
   },
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
       "Bhanu Prakash R | Full Stack Software Engineer, React Developer, Next.js Developer",
     description:
       "Professional portfolio of a Full Stack Software Engineer, React Developer, and Next.js Developer focused on DevOps and cloud technologies.",
-    url: "https://bhanuprakash-r.dev",
+    url: SITE_URL,
     siteName: "Bhanu Prakash R Portfolio",
     images: [
       {
@@ -132,8 +133,8 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Bhanu Prakash R",
-              url: "https://bhanuprakash-r.dev",
-              image: "https://bhanuprakash-r.dev/og-image.png",
+              url: SITE_URL,
+              image: `${SITE_URL}/og-image.png`,
               jobTitle: "Senior Engineer, Platform Engineering",
               worksFor: {
                 "@type": "Organization",
@@ -167,7 +168,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "WebSite",
               name: "Bhanu Prakash R Portfolio",
-              url: "https://bhanuprakash-r.dev",
+              url: SITE_URL,
               description:
                 "Portfolio of Bhanu Prakash R — Full Stack Software Engineer specializing in React, Next.js, and cloud technologies.",
               author: {

@@ -51,7 +51,8 @@ export const CHAPTERS: Chapter[] = [
     tone: "mint",
     when: "2023, intern at Tiramisu",
     title: "Then I cut releases from hours to minutes.",
-    text: "I automated the releases, and led the move of several apps from Vue\u00a02 to Vue\u00a03.",
+    text: "First, I moved their apps to Vue\u00a03 and Nuxt\u00a03. Then I took on releases. Each one was built and deployed by hand, so I made a CI/CD pipeline that does it all. I learned load testing with Locust there too.",
+    tech: ["Vue 3", "Nuxt 3", "CI/CD", "GitHub Actions", "Locust"],
   },
   {
     scene: "team",
@@ -213,14 +214,14 @@ export const ROLES: Role[] = [
   {
     id: "tiramisu",
     title: "Software Engineer Intern",
-    company: "Tiramisu New Media Solutions",
+    company: "Tiramisu New Media Solutions, internship",
     period: "Jul to Oct 2023",
     tone: "mint",
     lead: "Releases cut from hours to minutes.",
     highlights: [
-      "Led the migration of several apps from Vue 2 and Nuxt 2 to Vue 3 and Nuxt 3.",
-      "Set up GitHub Actions pipelines that cut deployments from hours to minutes.",
-      "Ran load tests with Locust and fixed bottlenecks.",
+      "Moved several apps from Vue 2 and Nuxt 2 to Vue 3 and Nuxt 3.",
+      "Replaced manual builds and deployments with a CI/CD pipeline in GitHub Actions, which cut releases from hours to minutes.",
+      "Learned load testing with Locust and fixed the bottlenecks it found. Later helped on a PHP back end with Postgres.",
     ],
   },
   {
@@ -232,8 +233,8 @@ export const ROLES: Role[] = [
     lead: "An onboarding platform, built from scratch.",
     highlights: [
       "Designed and built a full-stack portal that took document checks out of email. New joiners upload, and HR approves.",
-      "Focused on the back end, with Node.js, Express, PostgreSQL and sign-in with salted password hashing.",
-      "Used React and Chakra UI for the front end, and AWS for storage and email notifications.",
+      "Most of the work was the back end: the API in Node.js and Express, the Postgres database, and sign-in with salted password hashing.",
+      "Built the screens for joiners and HR in React and Chakra UI, and stored the documents in an AWS bucket.",
     ],
   },
 ];

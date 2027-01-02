@@ -78,11 +78,11 @@
   transform-box: fill-box;
   transform-origin: left;
 }
-.scene :is(.email, .coin) {
+.scene :is(.email, .coin, .version-3) {
   transform-box: fill-box;
   transform-origin: center;
 }
-.scene :is(.hours, .leaver, .email, .before) {
+.scene :is(.version-2, .manual, .leaver, .email, .before) {
   opacity: 0;
 }
 .credit {
@@ -236,32 +236,37 @@
   --from: 66;
   --to: 70;
 }
-.hours {
+.version-2 {
   --name: fade-out;
-  --from: 46;
-  --to: 52;
+  --from: calc(8 + var(--i) * 9);
+  --to: calc(12 + var(--i) * 9);
 }
-.minutes {
+.version-3 {
+  --name: pop;
+  --ease: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --from: calc(9 + var(--i) * 9);
+  --to: calc(15 + var(--i) * 9);
+}
+.manual {
+  --name: fade-out;
+  --from: 49;
+  --to: 53;
+}
+.automatic {
   --name: fade-in;
-  --from: 52;
-  --to: 58;
+  --from: 53;
+  --to: 57;
 }
 .track {
-  --name: shrink;
+  --name: grow;
   --ease: ease-in-out;
-  --from: 42;
-  --to: 62;
-}
-.live {
-  --name: live;
-  --ease: ease-in-out;
-  --from: 42;
-  --to: 62;
+  --from: 49;
+  --to: 60;
 }
 .release {
   --name: release;
-  --from: 5;
-  --to: 78;
+  --from: 24;
+  --to: 82;
 }
 .leaver {
   --name: fade-out;
@@ -420,10 +425,11 @@
         .ready,
         .ready-label,
         .credit,
-        .hours,
-        .minutes,
+        .version-2,
+        .version-3,
+        .manual,
+        .automatic,
         .track,
-        .live,
         .release,
         .leaver,
         .carry,
@@ -525,10 +531,11 @@
         .ready,
         .ready-label,
         .credit,
-        .hours,
-        .minutes,
+        .version-2,
+        .version-3,
+        .manual,
+        .automatic,
         .track,
-        .live,
         .release,
         .leaver,
         .carry,
@@ -739,25 +746,39 @@
     transform: translate(var(--dx), var(--dy)) scale(0);
   }
 }
-@keyframes shrink {
-  from {
-    transform: scaleX(3);
-  }
-}
-@keyframes live {
-  from {
-    transform: translateX(320px);
-  }
-}
+/* One release carried by hand, then the next one rides the pipeline */
 @keyframes release {
-  0% {
-    transform: translateX(-104px);
+  0%,
+  5% {
+    transform: translateX(-400px);
   }
-  55% {
-    transform: translateX(-10px);
+  12% {
+    transform: translate(-300px, -46px);
   }
-  72% {
-    transform: translateX(-90px);
+  18%,
+  26% {
+    transform: translateX(-200px);
+  }
+  32% {
+    transform: translate(-100px, -46px);
+  }
+  38%,
+  44% {
+    opacity: 1;
+    transform: none;
+  }
+  46% {
+    opacity: 0;
+    transform: none;
+  }
+  47% {
+    opacity: 0;
+    transform: translateX(-400px);
+  }
+  50%,
+  66% {
+    opacity: 1;
+    transform: translateX(-400px);
   }
 }
 @keyframes carry {

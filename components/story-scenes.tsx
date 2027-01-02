@@ -193,22 +193,61 @@ const Onboarding = () => (
 );
 
 const Releases = () => (
-  <Picture height={310}>
-    <Label x={10} y={110} size={92} weight={800} fill={INK} className="hours">
-      Hours
+  <Picture>
+    {["Vue", "Nuxt"].map((name, i) => {
+      const x = 10 + i * 250;
+      return (
+        <g key={name} style={{ "--i": i } as CSSProperties}>
+          <Box x={x} y={10} w={230} h={92} fill={PAPER} />
+          <Label x={x + 22} y={73} size={48} weight={800}>
+            {name}
+          </Label>
+          <g className="version-2">
+            <Box x={x + 156} y={22} w={62} h={68} fill={FOG} />
+            <Label x={x + 187} y={73} size={48} weight={800} anchor="middle">
+              2
+            </Label>
+          </g>
+          <g className="version-3">
+            <Box x={x + 156} y={22} w={62} h={68} fill={SUN} />
+            <Label
+              x={x + 187}
+              y={73}
+              size={48}
+              weight={800}
+              anchor="middle"
+              fill="var(--night)"
+            >
+              3
+            </Label>
+          </g>
+        </g>
+      );
+    })}
+    <Label x={10} y={204} size={50} weight={800} fill={INK} className="manual">
+      By hand: hours
     </Label>
-    <Label x={10} y={110} size={92} weight={800} fill={INK} className="minutes">
-      Minutes
+    <Label
+      x={10}
+      y={204}
+      size={50}
+      weight={800}
+      fill={INK}
+      className="automatic"
+    >
+      Automatic: minutes
     </Label>
-    <Box x={10} y={226} w={480} h={18} fill={INK} opacity={0.25} />
-    <Box x={10} y={226} w={160} h={18} fill={INK} className="track" />
-    <Work x={114} y={170} className="release" />
-    <Label x={10} y={286} size={26} fill={INK}>
-      Release
-    </Label>
-    <Label x={170} y={286} size={26} anchor="end" fill={INK} className="live">
-      Live
-    </Label>
+    <Box x={45} y={297} w={410} h={16} fill={INK} opacity={0.25} />
+    <Box x={45} y={297} w={410} h={16} fill={GREEN} className="track" />
+    {["Build", "Deploy", "Live"].map((step, i) => (
+      <g key={step}>
+        <Box x={10 + i * 200} y={265} w={80} fill={INK} />
+        <Label x={50 + i * 200} y={380} size={27} anchor="middle" fill={INK}>
+          {step}
+        </Label>
+      </g>
+    ))}
+    <Work x={422} y={277} className="release" />
   </Picture>
 );
 

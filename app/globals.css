@@ -30,6 +30,8 @@
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --header: 4.5rem;
   --focus: var(--ink);
+  /* How far the page shows below 100svh, behind a see-through browser bar */
+  --under-bar: 0rem;
 
   /* shadcn theme */
   --background: #ffffff;
@@ -63,6 +65,16 @@
 @media (orientation: landscape) and (max-height: 500px) {
   :root {
     --header: 3.25rem;
+  }
+}
+
+/* iPhones: Safari's bottom bar floats over the page, so a section that fills the
+   screen has to reach behind it too, or the next one shows there. */
+@supports (-webkit-touch-callout: none) {
+  @media (orientation: portrait) and (max-width: 47.5rem) {
+    :root {
+      --under-bar: 8.5rem;
+    }
   }
 }
 

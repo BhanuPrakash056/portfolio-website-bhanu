@@ -16,6 +16,10 @@
 [data-loading="on"] .loading {
   background: var(--deep);
 }
+/* Behind an iPhone's bottom bar the opening shows, so it carries on the steps */
+[data-loading="on"] .hero {
+  background: var(--background);
+}
 [data-loading="off"] .loading {
   pointer-events: none;
 }
@@ -209,8 +213,9 @@ main .section-title {
   flex-direction: column;
   justify-content: space-between;
   gap: 3.5rem;
-  min-height: calc(100svh - var(--header));
-  padding: clamp(3rem, 6vw, 6rem) var(--gutter) clamp(3rem, 5vw, 5.5rem);
+  min-height: calc(100svh - var(--header) + var(--under-bar));
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter)
+    calc(clamp(3rem, 5vw, 5.5rem) + var(--under-bar));
   background: var(--deep);
   color: #ffffff;
 }

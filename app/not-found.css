@@ -5,8 +5,9 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 3rem;
-  min-height: calc(100svh - var(--header));
-  padding: clamp(3rem, 6vw, 6rem) var(--gutter) clamp(3rem, 5vw, 5.5rem);
+  min-height: calc(100svh - var(--header) + var(--under-bar));
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter)
+    calc(clamp(3rem, 5vw, 5.5rem) + var(--under-bar));
   color: #ffffff;
 }
 /* Named twice to win over the dark theme's own colour for main */

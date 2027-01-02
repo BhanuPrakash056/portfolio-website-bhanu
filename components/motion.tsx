@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /** Everything that starts moving when it comes into view. See app/story.css. */
 const PARTS =
-  ".chapter, .section-title, .project-grid li, .hackathon h2, .pipeline, .role, .skill-rows ul, .contact h2, .topics";
+  ".chapter, .section-title, .project-grid li, .hackathon h2, .pipeline, .role, .role-work > li, .skill-rows ul, .contact h2, .topics";
 
 /** Marks each part as seen, once. Without JavaScript the page is still whole. */
 const Motion = () => {

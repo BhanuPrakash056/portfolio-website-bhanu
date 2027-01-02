@@ -251,33 +251,120 @@ const Releases = () => (
   </Picture>
 );
 
-const Person = ({ x }: { x: number }) => (
-  <>
-    <circle cx={x + 48} cy={82} r={32} />
-    <path d={`M${x} 212v-34a48 48 0 0 1 96 0v34z`} />
-  </>
-);
-
-const Team = () => (
+const Dashboard = () => (
   <Picture>
-    {[0, 1, 2, 3].map((i) => (
-      <g key={i}>
-        <g fill="none" stroke={INK} strokeWidth={5}>
-          <Person x={8 + i * 129} />
-        </g>
-        <g fill={INK} className={i > 0 ? `leaver leaver-${i}` : undefined}>
-          <Person x={8 + i * 129} />
-        </g>
-      </g>
-    ))}
-    <Box x={366} y={262} w={126} />
-    <Label x={429} y={374} size={26} anchor="middle" fill={PAPER}>
-      Shipped
-    </Label>
-    <Label x={8} y={334} size={30}>
+    <Box x={10} y={132} w={480} h={260} fill={FOG} />
+    <Box x={10} y={132} w={480} h={54} />
+    <Label x={32} y={169} size={27} fill={PAPER}>
       Dashboard
     </Label>
-    <Work x={401} y={280} className="carry" />
+    {["Code", "Tickets", "Pipelines"].map((source, i) => {
+      const x = 10 + i * 168;
+      return (
+        <g key={source} style={{ "--i": i } as CSSProperties}>
+          <Box
+            x={x + 44}
+            y={206}
+            w={56}
+            fill={[GREEN, SUN, RED][i]}
+            className="deliver"
+          />
+          <Box x={x} y={10} w={144} h={72} />
+          <Label x={x + 72} y={55} size={27} anchor="middle" fill={PAPER}>
+            {source}
+          </Label>
+        </g>
+      );
+    })}
+    {["Apps are healthy", "Pipelines are healthy"].map((check, i) => {
+      const y = 284 + i * 52;
+      return (
+        <g key={check}>
+          <Box x={54} y={y} w={40} fill={PAPER} />
+          <g className={`tick tick-${i + 2}`}>
+            <Box x={54} y={y} w={40} fill={GREEN} />
+            <path
+              d={`M63 ${y + 20}l9 9 15-19`}
+              fill="none"
+              stroke={PAPER}
+              strokeWidth={6}
+            />
+          </g>
+          <Label x={112} y={y + 30} size={27}>
+            {check}
+          </Label>
+        </g>
+      );
+    })}
+  </Picture>
+);
+
+/** Where each page starts, before it is gathered into the portal */
+const PAGES = [
+  { dx: -70, dy: -60, turn: -16 },
+  { dx: 40, dy: -86, turn: 12 },
+  { dx: 66, dy: -40, turn: 21 },
+  { dx: -64, dy: 2, turn: 14 },
+  { dx: -14, dy: -30, turn: -11 },
+  { dx: 70, dy: 6, turn: -19 },
+];
+
+const Portal = () => (
+  <Picture>
+    <Label x={10} y={36} size={32} fill={PAPER} className="before">
+      Docs all over the place
+    </Label>
+    <g className="portal">
+      <Box x={60} y={10} w={380} h={382} fill={PAPER} />
+      <Box x={60} y={10} w={380} h={56} />
+      <Label x={82} y={48} size={27} fill={PAPER}>
+        Developer portal
+      </Label>
+      <Box x={82} y={84} w={336} h={52} fill={FOG} />
+      <Box x={82} y={84} w={336} h={52} fill={SUN} className="search" />
+      <Label x={100} y={119} size={27}>
+        Search the docs
+      </Label>
+    </g>
+    {PAGES.map(({ dx, dy, turn }, i) => {
+      const x = 82 + (i % 3) * 120;
+      const y = 156 + Math.floor(i / 3) * 116;
+      return (
+        <g
+          key={turn}
+          className="page"
+          style={
+            {
+              "--i": i,
+              "--dx": `${dx}px`,
+              "--dy": `${dy}px`,
+              "--turn": `${turn}deg`,
+            } as CSSProperties
+          }
+        >
+          <Box x={x} y={y} w={96} h={100} fill={FOG} />
+          {i === 4 ? (
+            <Work x={x + 20} y={y + 22} />
+          ) : (
+            <path
+              d={`M${x + 14} ${y + 26}h68m-68 24h68m-68 24h40`}
+              stroke={INK}
+              strokeWidth={8}
+            />
+          )}
+        </g>
+      );
+    })}
+    <rect
+      x={196}
+      y={266}
+      width={108}
+      height={112}
+      fill="none"
+      stroke={SUN}
+      strokeWidth={12}
+      className="found"
+    />
   </Picture>
 );
 
@@ -347,7 +434,8 @@ export const SCENES: Record<SceneId, ComponentType> = {
   university: University,
   onboarding: Onboarding,
   releases: Releases,
-  team: Team,
+  dashboard: Dashboard,
+  portal: Portal,
   migration: Migration,
   agents: Agents,
 };

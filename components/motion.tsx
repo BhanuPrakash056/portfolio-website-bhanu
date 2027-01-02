@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /** Everything that starts moving when it comes into view. See app/story.css. */
 const PARTS =
-  ".chapter, .section-title, .project-grid li, .hackathon h2, .pipeline, .role, .role-work > li, .skill-rows ul, .contact h2, .topics";
+  ".chapter, .section-title, .project-grid li, .hackathon h2, .hackathon .chapter-text, .pipeline, .role, .role-work > li, .skill-rows ul, .contact h2, .topics";
 
 /** Marks each part as seen, once. Without JavaScript the page is still whole. */
 const Motion = () => {
@@ -19,7 +19,8 @@ const Motion = () => {
           observer.unobserve(target);
         }
       },
-      { rootMargin: "0px 0px -25%" }
+      // Anything already scrolled past counts too, for links that jump over it
+      { rootMargin: "10000% 0px -15%" }
     );
     main.setAttribute("data-motion", "");
     for (const part of main.querySelectorAll(PARTS)) observer.observe(part);

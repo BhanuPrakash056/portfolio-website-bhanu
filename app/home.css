@@ -175,6 +175,10 @@ main :is(h1, h2, h3) {
   text-wrap: balance;
 }
 
+main p {
+  text-wrap-style: pretty;
+}
+
 /* Each word sits in its own window, with room for descenders */
 .word {
   display: inline-block;
@@ -669,28 +673,41 @@ main .role-work h4 {
 .skill-rows {
   display: grid;
   gap: clamp(0.5rem, 1.4vw, 1.25rem);
-  font-size: clamp(3rem, 8.6vw, 8.5rem);
+  font-size: clamp(3rem, 6vw, 7.5rem);
   font-stretch: 108%;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
 }
+/* Each skill brings its own square. The ones that start a line fall outside the
+   list, where they are cut off, so no line starts or ends with a square. */
 .skill-rows ul {
+  --gap: 0.86em;
+  --dot: var(--red);
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0 0.28em;
+  margin-left: calc(var(--gap) * -1);
+  clip-path: inset(-0.25em 0 -0.25em var(--gap));
 }
-.skill-rows .dot {
+.skill-rows li {
+  position: relative;
+  padding-left: var(--gap);
+  white-space: nowrap;
+}
+.skill-rows li::before {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  left: 0.28em;
   width: 0.3em;
   height: 0.3em;
-  background: var(--red);
+  background: var(--dot);
 }
-.skill-rows ul:nth-child(2) .dot {
-  background: var(--green);
+.skill-rows ul:nth-child(2) {
+  --dot: var(--green);
 }
-.skill-rows ul:nth-child(3) .dot {
-  background: var(--ink);
+.skill-rows ul:nth-child(3) {
+  --dot: var(--ink);
 }
 .certifications {
   display: grid;
@@ -876,6 +893,9 @@ main .role-work h4 {
   }
 }
 @media (max-width: 47.5rem) {
+  main .section-title {
+    font-size: min(17vw, 3.75rem);
+  }
   .roles {
     --bar: 2.75rem;
   }
@@ -919,6 +939,9 @@ main .role-work h4 {
   .project-card {
     min-height: 27rem;
     padding: 1.5rem;
+  }
+  .project-card h3 {
+    font-size: min(9.2vw, 2.375rem);
   }
   .skill-rows {
     gap: 1.75rem;
@@ -993,7 +1016,13 @@ main .role-work h4 {
   .hero h1 {
     font-size: min(19.5vw, 25svh);
   }
+  .hero-hint {
+    flex-basis: 100%;
+  }
   .hero-intro p {
     font-size: 1.875rem;
+  }
+  .skill-rows {
+    font-size: 8.6vw;
   }
 }

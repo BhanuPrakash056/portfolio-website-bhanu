@@ -1,0 +1,56 @@
+/* The page for broken links. The red block stands in for the zero. */
+.lost {
+  --focus: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: calc(100svh - var(--header));
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter) clamp(3rem, 5vw, 5.5rem);
+  color: #ffffff;
+}
+/* Named twice to win over the dark theme's own colour for main */
+main.lost,
+[data-theme="dark"] main.lost {
+  background: var(--deep);
+}
+.lost-code {
+  display: flex;
+  align-items: center;
+  font-size: clamp(8rem, min(40vw, 52svh), 30rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+}
+.lost-code i {
+  width: 0.56em;
+  height: 0.56em;
+  margin-inline: 0.1em 0.05em;
+  background: var(--red);
+}
+.lost h1 {
+  margin-bottom: 1.75rem;
+  font-size: clamp(2.125rem, 5vw, 5rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lost-code i {
+    animation: lost-drop 0.9s 0.2s cubic-bezier(0.4, 0, 0.5, 1) backwards;
+  }
+}
+@keyframes lost-drop {
+  0% {
+    transform: translateY(-110vh);
+  }
+  60% {
+    transform: scale(1.2, 0.75);
+  }
+  80% {
+    transform: translateY(-12%);
+  }
+}

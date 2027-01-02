@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { CERTIFICATIONS, SKILL_ROWS } from "@/lib/resume";
 
 const Skills = () => (
@@ -7,11 +6,8 @@ const Skills = () => (
     <div className="skill-rows">
       {SKILL_ROWS.map((row) => (
         <ul key={row[0]}>
-          {row.map((skill, i) => (
-            <Fragment key={skill}>
-              {i > 0 && <li className="dot" aria-hidden="true" />}
-              <li>{skill}</li>
-            </Fragment>
+          {row.map((skill) => (
+            <li key={skill}>{skill}</li>
           ))}
         </ul>
       ))}

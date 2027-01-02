@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { formatDate, getPostPath, getPosts } from "@/lib/blog";
 import { BLOG_DESCRIPTION, BLOG_TITLE, RSS_PATH, SITE_NAME } from "@/lib/site";
 
@@ -29,39 +30,35 @@ export default function BlogPage() {
   const posts = getPosts();
 
   return (
-    <div className="mx-auto max-w-[38rem]">
-      <h1 className="blog-title">
-        Blog
-      </h1>
+    <>
+      <h1 className="blog-index-title">Blog</h1>
       {posts.length === 0 ? (
-        <p className="mt-6 text-muted-foreground">
-          There are no posts here yet.
-        </p>
+        <div className="blog-empty">
+          <p>There are no posts here yet. My story is a good place to start.</p>
+          <Button asChild size="lg">
+            <Link href="/">Read my story</Link>
+          </Button>
+        </div>
       ) : (
-        <ul className="mt-12 space-y-12">
+        <ul className="blog-list">
           {posts.map((post) => (
             <li key={post.url}>
-              <h2 className="text-2xl font-semibold leading-snug text-foreground break-words">
-                <Link
-                  href={getPostPath(post)}
-                  className="underline-offset-4 hover:text-primary hover:underline"
-                >
-                  {post.data.title}
-                </Link>
-              </h2>
-              <p className="mt-1 text-base text-muted-foreground">
+              <p>
                 <time dateTime={post.data.date.toISOString().slice(0, 10)}>
                   {formatDate(post.data.date)}
                 </time>
                 {post.data.draft && " · Draft"}
               </p>
-              <p className="mt-3 leading-relaxed text-foreground/80 break-words">
-                {post.data.description}
-              </p>
+              <div>
+                <h2>
+                  <Link href={getPostPath(post)}>{post.data.title}</Link>
+                </h2>
+                <p>{post.data.description}</p>
+              </div>
             </li>
           ))}
         </ul>
       )}
-    </div>
+    </>
   );
 }

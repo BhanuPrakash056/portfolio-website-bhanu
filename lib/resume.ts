@@ -15,7 +15,8 @@ export type SceneId =
   | "university"
   | "onboarding"
   | "releases"
-  | "team"
+  | "dashboard"
+  | "portal"
   | "migration"
   | "agents";
 
@@ -55,11 +56,20 @@ export const CHAPTERS: Chapter[] = [
     tech: ["Vue 3", "Nuxt 3", "CI/CD", "GitHub Actions", "Locust"],
   },
   {
-    scene: "team",
+    scene: "dashboard",
     tone: "white",
     when: "2023, trainee at Elanco",
-    title: "Then a team of four became just me.",
-    text: "We were building a dashboard. I finished it on my own.",
+    title: "Then I became the go-to person.",
+    text: "As a trainee, I was the single point of contact for an internal dashboard that pulled three systems into one view of app and pipeline health. I designed its architecture, and learned how to get the right access in a big company.",
+    tech: ["Next.js", "Node.js"],
+  },
+  {
+    scene: "portal",
+    tone: "green",
+    when: "2024, still a trainee at Elanco",
+    title: "Then I learned what good docs are worth.",
+    text: "My main project was the developer portal. I looked after the old one and its analytics, then helped create a new one. I tried tool after tool, and saw how much time good documentation saves.",
+    tech: ["Fumadocs", "Storybook", "Docusaurus", "Algolia"],
   },
   {
     scene: "migration",
@@ -145,6 +155,13 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/** One piece of work in a job */
+export interface Work {
+  title: string;
+  text: string;
+  tech?: string[];
+}
+
 export interface Role {
   id: string;
   title: string;
@@ -153,7 +170,7 @@ export interface Role {
   tone: Tone;
   /** The one thing to remember about the job, set very large. */
   lead: string;
-  highlights: string[];
+  work: Work[];
 }
 
 /** Newest first. */
@@ -165,10 +182,25 @@ export const ROLES: Role[] = [
     period: "Nov 2026 to now",
     tone: "green",
     lead: "AI agents and shared tooling.",
-    highlights: [
-      "Build AI agents and shared tooling on the enterprise AI platform team.",
-      "Co-created the repository behind an internal AI plugin marketplace, and the agentic workflow that keeps it updated.",
-      "Co-built and piloted a security agent that upgrades vulnerable packages and runs the tests.",
+    work: [
+      {
+        title: "AI plugin marketplace",
+        text: "Co-created the repository behind an internal marketplace that shares AI skills and agents across engineering. Teams opt in and take what they need.",
+        tech: ["Agent skills", "MCP", "GitHub Copilot"],
+      },
+      {
+        title: "Updates that run themselves",
+        text: "Built the agentic workflow that keeps the marketplace up to date.",
+      },
+      {
+        title: "Security agent",
+        text: "Co-built and piloted an agent that picks up a vulnerability alert, upgrades the package and runs the tests.",
+        tech: ["AI agents", "GitHub"],
+      },
+      {
+        title: "Agents on one standard",
+        text: "Moved existing agents from an older editor format to the Plugins 1.0 standard.",
+      },
     ],
   },
   {
@@ -178,37 +210,100 @@ export const ROLES: Role[] = [
     period: "Apr to Oct 2026",
     tone: "red",
     lead: "Zero errors on moving day.",
-    highlights: [
-      "Promoted directly from Software Engineer I, skipping the intermediate level.",
-      "Delivered the re-enrollment module that replaced a legacy system, with zero errors in the final migration.",
-      "Moved Cloud Run services from Node.js 20 to 22 five months early.",
-      "Started Playwright test automation for a core user flow.",
-      "Co-owned the IT Innovation Lab and mentored two interns to independent delivery.",
+    work: [
+      {
+        title: "Replacing the old system",
+        text: "Delivered the re-enrollment module that replaced a legacy system. The final production migration ran on a fixed date, with zero errors.",
+        tech: ["Next.js", "Node.js", "Cloud Run", "Cloud SQL"],
+      },
+      {
+        title: "Flexible enrollment",
+        text: "Led a configurable flow that lets the sales team choose the right forms for each account.",
+      },
+      {
+        title: "Node.js upgrade",
+        text: "Moved Cloud Run services from Node.js 20 to 22 five months early, then prompted other teams to do the same.",
+        tech: ["Node.js", "Cloud Run"],
+      },
+      {
+        title: "Test automation",
+        text: "Started automated testing for a core user flow, and helped set the platform’s first test benchmark.",
+        tech: ["Playwright"],
+      },
+      {
+        title: "Innovation Lab and mentoring",
+        text: "Co-owned the IT Innovation Lab, and mentored two interns until they delivered features on their own.",
+      },
+      {
+        title: "A level skipped",
+        text: "Promoted directly from Software Engineer I, past the intermediate level.",
+      },
     ],
   },
   {
     id: "engineer",
     title: "Software Engineer I",
     company: "Elanco",
-    period: "Oct 2024 to Apr 2026",
+    period: "Oct 2024 to Mar 2026",
     tone: "sun",
     lead: "From one business vertical to four.",
-    highlights: [
-      "Helped expand an enrollment platform from one business vertical to four within a year.",
-      "Built its business-led enrollment flow from scratch.",
-      "Automated CI/CD pipelines and infrastructure with Terraform.",
+    work: [
+      {
+        title: "One platform, four businesses",
+        text: "Joined a five-person engineering group, and helped take an enrollment platform from one business vertical to four within a year.",
+        tech: ["Next.js", "Node.js"],
+      },
+      {
+        title: "Business-led enrollment",
+        text: "Built a new enrollment flow from scratch, so that the business can enroll customers too. Before, customers could only enroll themselves.",
+      },
+      {
+        title: "Code reviews and mentoring",
+        text: "Reviewed code and mentored junior developers.",
+      },
     ],
   },
   {
     id: "trainee",
     title: "Trainee Engineer",
     company: "Elanco",
-    period: "Oct 2023 to Oct 2024",
+    period: "Oct 2023 to Sep 2024",
     tone: "ink",
-    lead: "A four-person project, delivered alone.",
-    highlights: [
-      "Delivered an internal metrics dashboard end to end as sole developer, after a four-person project was reduced to one.",
-      "Built a new internal developer portal, including its UI and UX, in a three-person team.",
+    lead: "Internal tools, from dashboards to docs.",
+    work: [
+      {
+        title: "Internal dashboard",
+        text: "Single point of contact for a dashboard that pulled monitoring and logs from three systems into one place. It showed app health, pipeline health and who the customers were. Designed the architecture, and worked out how to get the right permissions and access in a large organization.",
+        tech: ["Next.js", "Node.js"],
+      },
+      {
+        title: "Customer satisfaction (CSAT) bot",
+        text: "Built a Microsoft Teams bot that collects customer feedback in the chat, in a group of three developers with a product manager.",
+        tech: ["Microsoft Teams", "Power Automate", "Azure Functions"],
+      },
+      {
+        title: "Developer portal",
+        text: "Maintained the internal developer portal and added new features to it.",
+      },
+      {
+        title: "Portal analytics",
+        text: "The main person for the portal’s analytics, in both Google’s and Microsoft’s tools.",
+        tech: ["Google Analytics", "Microsoft analytics"],
+      },
+      {
+        title: "New developer portal",
+        text: "Helped create the portal’s replacement, with a new UI and UX, in a team of three. Learned how a large organization looks after its documentation, and how much time good documentation saves.",
+        tech: ["Fumadocs"],
+      },
+      {
+        title: "Documentation and search trials",
+        text: "Built many proofs of concept to compare documentation tools and kinds of search.",
+        tech: ["Storybook", "Fumadocs", "Docusaurus", "Algolia"],
+      },
+      {
+        title: "Translation tool",
+        text: "Worked on the company’s internal translation tool, which is built on Google’s translation service.",
+      },
     ],
   },
   {
@@ -218,10 +313,27 @@ export const ROLES: Role[] = [
     period: "Jul to Oct 2023",
     tone: "mint",
     lead: "Releases cut from hours to minutes.",
-    highlights: [
-      "Moved several apps from Vue 2 and Nuxt 2 to Vue 3 and Nuxt 3.",
-      "Replaced manual builds and deployments with a CI/CD pipeline in GitHub Actions, which cut releases from hours to minutes.",
-      "Learned load testing with Locust and fixed the bottlenecks it found. Later helped on a PHP back end with Postgres.",
+    work: [
+      {
+        title: "Vue 3 and Nuxt 3",
+        text: "Moved several apps from Vue 2 and Nuxt 2 to Vue 3 and Nuxt 3.",
+        tech: ["Vue 3", "Nuxt 3"],
+      },
+      {
+        title: "CI/CD pipeline",
+        text: "Builds and deployments were completely manual. Built a pipeline that takes a release to production with no manual steps, which cut releases from hours to minutes.",
+        tech: ["GitHub Actions"],
+      },
+      {
+        title: "Load testing",
+        text: "Learned load testing, ran it on the apps and fixed the bottlenecks it found.",
+        tech: ["Locust"],
+      },
+      {
+        title: "PHP back end",
+        text: "Later helped on a PHP back end.",
+        tech: ["PHP", "Postgres"],
+      },
     ],
   },
   {
@@ -231,10 +343,25 @@ export const ROLES: Role[] = [
     period: "Jun to Jul 2022",
     tone: "pink",
     lead: "An onboarding platform, built from scratch.",
-    highlights: [
-      "Designed and built a full-stack portal that took document checks out of email. New joiners upload, and HR approves.",
-      "Most of the work was the back end: the API in Node.js and Express, the Postgres database, and sign-in with salted password hashing.",
-      "Built the screens for joiners and HR in React and Chakra UI, and stored the documents in an AWS bucket.",
+    work: [
+      {
+        title: "Onboarding platform",
+        text: "New joiners’ documents used to be checked by hand, over many emails. Designed and built the full-stack platform that replaced that: joiners upload them, and HR checks and approves them in the same place.",
+      },
+      {
+        title: "Back end",
+        text: "Most of the work. Designed the API and the database, and stored the documents in an AWS bucket.",
+        tech: ["Node.js", "Express", "Postgres", "AWS S3"],
+      },
+      {
+        title: "Sign-in and security",
+        text: "Built sign-in into the system, with salted password hashing.",
+      },
+      {
+        title: "Front end",
+        text: "Built the screens for joiners and HR.",
+        tech: ["React", "Chakra UI"],
+      },
     ],
   },
 ];

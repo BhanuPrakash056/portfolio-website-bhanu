@@ -10,34 +10,13 @@
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
   min-height: min(50rem, 100svh);
-  padding: calc(var(--header) + 1rem) var(--gutter) 2rem;
+  padding: calc(var(--header) + 1.25rem) var(--gutter) 1.25rem;
 }
 /* Chapters that list their tools need the room */
 .stage:has(.chapter-tech) h2 {
   font-size: clamp(1.75rem, min(5.6vw, 11svh), 7.25rem);
 }
 
-/* Shows where you are in the story */
-.chapter-steps {
-  position: absolute;
-  inset: calc(var(--header) + 0.875rem) var(--gutter) auto;
-  display: flex;
-  gap: 0.375rem;
-}
-.chapter-steps i {
-  flex: 1;
-  height: 0.3125rem;
-  background: color-mix(in srgb, currentColor 25%, transparent);
-}
-.chapter-steps i.done,
-.chapter-steps b {
-  display: block;
-  height: 100%;
-  background: currentColor;
-}
-.chapter-steps i.done {
-  height: 0.3125rem;
-}
 .chapter h2 {
   font-size: clamp(1.75rem, min(7vw, 13svh), 7.25rem);
 }
@@ -74,15 +53,15 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.scene :is(.ready, .track) {
+.scene :is(.ready, .track, .search) {
   transform-box: fill-box;
   transform-origin: left;
 }
-.scene :is(.email, .coin, .version-3) {
+.scene :is(.email, .coin, .version-3, .portal, .page, .found) {
   transform-box: fill-box;
   transform-origin: center;
 }
-.scene :is(.version-2, .manual, .leaver, .email, .before) {
+.scene :is(.version-2, .manual, .email, .before) {
   opacity: 0;
 }
 .credit {
@@ -103,8 +82,7 @@
     align-content: center;
     gap: clamp(1rem, 4svh, 3.5rem);
     min-height: min(68rem, 100svh);
-    padding-top: calc(var(--header) + 2rem);
-    padding-bottom: 1.5rem;
+    padding-block: calc(var(--header) + 1.5rem) 1.5rem;
   }
   .chapter h2 {
     font-size: clamp(2.125rem, min(11.8vw, 6.8svh), 6.5rem);
@@ -268,24 +246,34 @@
   --from: 24;
   --to: 82;
 }
-.leaver {
-  --name: fade-out;
-  --from: 10;
-  --to: 20;
+.deliver {
+  --name: deliver;
+  --ease: cubic-bezier(0.5, 0, 0.5, 1.2);
+  --from: calc(8 + var(--i) * 11);
+  --to: calc(24 + var(--i) * 11);
 }
-.leaver-2 {
-  --from: 22;
-  --to: 32;
-}
-.leaver-3 {
+.portal {
+  --name: pop;
+  --ease: cubic-bezier(0.3, 1.2, 0.5, 1);
   --from: 34;
-  --to: 44;
+  --to: 46;
 }
-.carry {
-  --name: carry;
+.page {
+  --name: gather;
   --ease: ease-in-out;
-  --from: 30;
-  --to: 80;
+  --from: calc(40 + var(--i) * 3);
+  --to: calc(52 + var(--i) * 3);
+}
+.search {
+  --name: grow;
+  --from: 68;
+  --to: 76;
+}
+.found {
+  --name: pop;
+  --ease: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --from: 76;
+  --to: 84;
 }
 .move {
   --name: move;
@@ -319,17 +307,6 @@
   .agent-2 {
     animation-name: agent-2;
     animation-delay: -3.5s;
-  }
-}
-
-/* The jobs stack as you scroll. Panels get shorter by one bar each, so they all
-   end at the bottom of the screen and leave together. */
-@media (prefers-reduced-motion: no-preference) and (min-height: 620px) {
-  .role {
-    --top: calc(var(--header) + var(--i) * var(--bar));
-    position: sticky;
-    top: var(--top);
-    min-height: calc(min(100svh, var(--tallest, 56rem)) - var(--top));
   }
 }
 
@@ -389,9 +366,9 @@
     animation: land 0.6s 2.5s ease-out backwards var(--run, running);
   }
 
-  .role-highlights li {
-    animation: slide-in 0.7s calc(0.25s + var(--n) * 0.12s)
-      cubic-bezier(0.2, 1.1, 0.3, 1) backwards var(--run, running);
+  .role-work > li {
+    animation: rise-in 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards
+      var(--run, running);
   }
   .skill-rows ul {
     --side: -60vw;
@@ -431,8 +408,11 @@
         .automatic,
         .track,
         .release,
-        .leaver,
-        .carry,
+        .deliver,
+        .portal,
+        .page,
+        .search,
+        .found,
         .move
       ) {
       animation: var(--name) var(--ease, linear)
@@ -508,13 +488,6 @@
       --pace: 1;
     }
 
-    .chapter-steps b {
-      transform-origin: left;
-      animation: grow linear both;
-      animation-timeline: --chapter;
-      animation-range: contain 0% contain calc(var(--pace) * 100%);
-    }
-
     .chapter:not(:last-child) .stage > * {
       animation: sink linear both;
       animation-timeline: --chapter;
@@ -537,8 +510,11 @@
         .automatic,
         .track,
         .release,
-        .leaver,
-        .carry,
+        .deliver,
+        .portal,
+        .page,
+        .search,
+        .found,
         .move
       ) {
       animation: var(--name) var(--ease, linear) both;
@@ -781,13 +757,14 @@
     transform: translateX(-400px);
   }
 }
-@keyframes carry {
-  0%,
-  30% {
-    transform: translate(-262px, -36px);
+@keyframes deliver {
+  from {
+    transform: translateY(-188px);
   }
-  60% {
-    transform: translate(-262px, 0);
+}
+@keyframes gather {
+  from {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--turn));
   }
 }
 @keyframes move {

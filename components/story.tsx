@@ -6,21 +6,11 @@ import { CHAPTERS } from "@/lib/resume";
 const Story = () => {
   return (
     <div id="story">
-      {CHAPTERS.map(({ scene, tone, when, title, text, tech }, index) => {
+      {CHAPTERS.map(({ scene, tone, when, title, text, tech }) => {
         const Scene = SCENES[scene];
         return (
           <section key={scene} className="chapter" data-tone={tone}>
             <div className="stage">
-              <div className="chapter-steps" aria-hidden="true">
-                {CHAPTERS.map((chapter, step) => (
-                  <i
-                    key={chapter.scene}
-                    className={step < index ? "done" : undefined}
-                  >
-                    {step === index && <b />}
-                  </i>
-                ))}
-              </div>
               <div>
                 <p className="chapter-when">{when}</p>
                 <h2>

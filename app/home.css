@@ -549,8 +549,8 @@ main .section-title {
   }
 }
 
-/* Experience. Each job is a full-width panel with its name on a bar at the
-   top. On screens tall enough to fit them, the panels stack and the bars stay. */
+/* Experience. Each job is a full-width panel. Its name stays at the top, and
+   its headline beside the list, until the job has scrolled past. */
 .experience {
   background: var(--background);
 }
@@ -561,20 +561,18 @@ main .section-title {
 .roles {
   --bar: 3.75rem;
 }
-.role {
-  display: flex;
-  flex-direction: column;
-}
 .role-bar {
-  position: relative;
+  position: sticky;
+  top: var(--header);
+  z-index: 1;
   display: flex;
-  flex: none;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   height: var(--bar);
   padding-inline: var(--gutter);
-  border-top: 2px solid currentColor;
+  border-block: 2px solid currentColor;
+  background: inherit;
   font-size: 1.1875rem;
   font-weight: 600;
   white-space: nowrap;
@@ -584,35 +582,11 @@ main .role-bar h3 {
   letter-spacing: -0.025em;
   line-height: 1;
 }
-/* The whole bar can be pressed */
-.role-bar button {
-  cursor: pointer;
-}
-.role-bar button::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.role-bar button:focus-visible {
-  outline: none;
-}
-.role-bar button:focus-visible::after {
-  outline: 3px solid var(--focus);
-  outline-offset: -5px;
-}
-@media (hover: hover) {
-  .role-bar:hover button {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.2em;
-  }
-}
 .role-body {
   display: grid;
-  flex: 1;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(1.25rem, 3svh, 2.5rem) clamp(2rem, 5vw, 5rem);
-  padding: clamp(1rem, 3svh, 2.5rem) var(--gutter) clamp(1.5rem, 4svh, 3rem);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  padding: clamp(2rem, 4vw, 4rem) var(--gutter) clamp(3.5rem, 7vw, 7rem);
 }
 .role-company {
   margin-bottom: 1rem;
@@ -621,23 +595,47 @@ main .role-bar h3 {
 }
 .role-lead {
   max-width: 9em;
-  font-size: clamp(2.25rem, min(7.6vw, 12svh), 8.5rem);
+  font-size: clamp(2.25rem, min(6.6vw, 12svh), 7.5rem);
   font-stretch: 112%;
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 0.92;
   text-wrap: balance;
 }
-.role-highlights {
-  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
-  font-weight: 500;
-  line-height: 1.35;
-}
-.role-highlights li {
-  padding-block: 0.7em;
-}
-.role-highlights li + li {
+.role-work > li {
+  padding-block: 1.5rem;
   border-top: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.role-work > li:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+main .role-work h4 {
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.role-work p {
+  max-width: 34em;
+  margin-top: 0.5rem;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.role-work .badges {
+  margin-top: 0.875rem;
+}
+.role-work [data-slot="badge"] {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.9375rem;
+}
+@media (min-width: 47.5625rem) and (min-height: 500px) {
+  .role-head {
+    position: sticky;
+    top: calc(var(--header) + var(--bar) + 2rem);
+    align-self: start;
+  }
 }
 .education {
   display: grid;
@@ -662,29 +660,6 @@ main .role-bar h3 {
   letter-spacing: -0.045em;
   line-height: 0.95;
   text-wrap: balance;
-}
-
-@media (min-width: 47.5625rem) and (max-height: 790px) {
-  .roles {
-    --bar: 3rem;
-  }
-}
-
-/* iPads held upright */
-@media (orientation: portrait) and (min-width: 47.5625rem) {
-  .roles {
-    --tallest: 86rem;
-  }
-  .role-body {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-  }
-  .role-lead {
-    font-size: min(9vw, 7svh);
-  }
-  .role-highlights {
-    font-size: min(2.7vw, 2.1svh);
-  }
 }
 
 /* Skills */
@@ -912,9 +887,6 @@ main .role-bar h3 {
   }
   .role-body {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    gap: 1rem;
-    padding-block: 0.75rem 1.25rem;
   }
   .role-company {
     margin-bottom: 0.5rem;
@@ -923,12 +895,8 @@ main .role-bar h3 {
   .role-lead {
     font-size: clamp(2rem, min(10vw, 6svh), 3.25rem);
   }
-  .role-highlights {
-    font-size: 1rem;
-    line-height: 1.3;
-  }
-  .role-highlights li {
-    padding-block: 0.5em;
+  .role-work > li {
+    padding-block: 1.125rem;
   }
   .certifications {
     grid-template-columns: minmax(0, 1fr);
